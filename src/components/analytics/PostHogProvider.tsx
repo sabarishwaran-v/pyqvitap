@@ -18,7 +18,7 @@ if (typeof window !== "undefined") {
       posthog.init(POSTHOG_KEY, {
         api_host: POSTHOG_HOST,
         person_profiles: "identified_only",
-        capture_pageview: false, // Explicitly and accurately handled via PostHogPageView on Next.js App Router route transitions
+        capture_pageview: true, // Automatically captures initial pageview on script load for 100% telemetry reliability
         capture_pageleave: true,
         autocapture: true, // Enables click maps, tab switches, and user interaction funnels
         disable_session_recording: false,
