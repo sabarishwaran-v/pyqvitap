@@ -26,10 +26,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://pyqvitap.site/"),
   title: MAINTENANCE_MODE
-    ? "PyqVitAp — Under Maintenance"
+    ? "PyqVitAp — Deployment Temporarily Paused"
     : "PyqVitAp | Explore VIT-AP Previous Year Question Papers",
   description: MAINTENANCE_MODE
-    ? "PyqVitAp is temporarily offline while we work on important improvements to the platform."
+    ? "This deployment of PyqVitAp is temporarily paused."
     : "Prepare and ace your CAT and FAT exams with PyqVitAp. Search 5k+ question papers across all branches, slots, and years in seconds.",
   icons: [
     { rel: "icon", url: "/assets/images/favicon.svg?v=4" },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: MAINTENANCE_MODE
-      ? "PyqVitAp — Under Maintenance"
+      ? "PyqVitAp — Deployment Temporarily Paused"
       : "PyqVitAp | Exam Resources",
     images: [
       {
@@ -50,17 +50,17 @@ export const metadata: Metadata = {
     url: "https://pyqvitap.site/",
     type: "website",
     description: MAINTENANCE_MODE
-      ? "PyqVitAp is temporarily offline while we work on important improvements to the platform."
+      ? "This deployment of PyqVitAp is temporarily paused."
       : "Prepare and ace your CAT and FAT exams with PyqVitAp. Search 5k+ question papers across all branches, slots, and years in seconds.",
     siteName: "PyqVitAp",
   },
   twitter: {
     card: "summary_large_image",
     title: MAINTENANCE_MODE
-      ? "PyqVitAp — Under Maintenance"
+      ? "PyqVitAp — Deployment Temporarily Paused"
       : "PyqVitAp | VIT-AP Previous Year Question Papers",
     description: MAINTENANCE_MODE
-      ? "PyqVitAp is temporarily offline while we work on important improvements to the platform."
+      ? "This deployment of PyqVitAp is temporarily paused."
       : "Prepare and ace your CAT and FAT exams with PyqVitAp. Search 5k+ question papers across all branches, slots, and years in seconds.",
     images: [
       {
@@ -176,29 +176,6 @@ export default async function RootLayout({
             gtag('js', new Date());
             gtag('config', 'G-J5CD036GJP');`}
         </Script>
-        {MAINTENANCE_MODE && (
-          <>
-            <link
-              rel="preload"
-              href="/assets/maintenance/poster.webp"
-              as="image"
-              type="image/webp"
-            />
-            <link
-              rel="preload"
-              href="/assets/maintenance/dotlottie-player.wasm"
-              as="fetch"
-              type="application/wasm"
-              crossOrigin="anonymous"
-            />
-            <link
-              rel="preload"
-              href="/assets/maintenance/iGV0il5M4W.lottie"
-              as="fetch"
-              crossOrigin="anonymous"
-            />
-          </>
-        )}
       </head>
       <body>
         <PostHogProviderWrapper>

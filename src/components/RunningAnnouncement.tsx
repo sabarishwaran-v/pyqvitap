@@ -4,7 +4,7 @@ import React from "react";
 import { MAINTENANCE_MODE } from "@/config/maintenance";
 
 export default function RunningAnnouncement() {
-  const maintenanceText = "🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.";
+  const maintenanceText = "⏸️ This deployment is temporarily paused.";
   const maintenanceItems = [maintenanceText, maintenanceText, maintenanceText];
 
   const announcementText =

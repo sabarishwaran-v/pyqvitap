@@ -37,15 +37,26 @@ function getRuntimeCloudflareEnv(): Record<string, unknown> | undefined {
 }
 
 /**
- * Dynamically evaluates whether Maintenance Mode is active.
+ * Set to `true` to pause the entire deployment (blocks all routes, APIs, and media).
+ * Flip back to `false` when resuming normal operations.
+ */
+export const DEPLOYMENT_PAUSED = true;
+
+/**
+ * Dynamically evaluates whether Maintenance / Paused Mode is active.
  *
  * Evaluation Hierarchy (Approach B - Dashboard Toggle):
- * 1. Cloudflare Flagship flag: `MAINTENANCE_MODE`
- * 2. Cloudflare Dashboard Environment Variable: `env.MAINTENANCE_MODE`
- * 3. Local environment variable: `process.env.MAINTENANCE_MODE` or `process.env.NEXT_PUBLIC_MAINTENANCE_MODE`
- * 4. Default: `false` (normal operations)
+ * 1. Code-level DEPLOYMENT_PAUSED switch
+ * 2. Cloudflare Flagship flag: `MAINTENANCE_MODE`
+ * 3. Cloudflare Dashboard Environment Variable: `env.MAINTENANCE_MODE`
+ * 4. Local environment variable: `process.env.MAINTENANCE_MODE` or `process.env.NEXT_PUBLIC_MAINTENANCE_MODE`
+ * 5. Default: `false` (normal operations)
  */
 export async function isMaintenanceMode(): Promise<boolean> {
+  if (DEPLOYMENT_PAUSED) {
+    return true;
+  }
+
   // 1. In Cloudflare Workers runtime, check Flagship first if present
   try {
     const env = getRuntimeCloudflareEnv();
@@ -97,5 +108,6 @@ export async function isMaintenanceMode(): Promise<boolean> {
  * In development or local environments, respects local env variables.
  */
 export const MAINTENANCE_MODE =
-  typeof process !== "undefined" &&
-  (process.env.MAINTENANCE_MODE === "true" || process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true");
+  DEPLOYMENT_PAUSED ||
+  (typeof process !== "undefined" &&
+    (process.env.MAINTENANCE_MODE === "true" || process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true"));
