@@ -363,7 +363,7 @@ export async function GET(
     return new Response(
       JSON.stringify({
         error: "Service Unavailable",
-        message: "This deployment is temporarily paused.",
+        message: "This platform is temporarily paused.",
       }),
       {
         status: 503,
