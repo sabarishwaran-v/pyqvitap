@@ -9,8 +9,12 @@ import { PaperProvider } from "@/context/PaperContext";
 import PdfViewerClientWrapper from "@/components/PdfViewerClientWrapper";
 import SlotContributionBox from "@/components/SlotContributionBox";
 import { getMediaGatewayUrl } from "@/lib/utils/media";
+import { MAINTENANCE_MODE, isMaintenanceMode } from "@/config/maintenance";
 
 const getPaper = cache(async (id: string): Promise<PaperResponse | null> => {
+  if (MAINTENANCE_MODE || (await isMaintenanceMode())) {
+    return null;
+  }
   try {
     return await fetchPaperID(id);
   } catch {
@@ -23,6 +27,13 @@ export async function generateMetadata({
 }: {
   params: { id: string };
 }): Promise<Metadata> {
+  if (MAINTENANCE_MODE || (await isMaintenanceMode())) {
+    return {
+      title: "PyqVitAp — Deployment Temporarily Paused",
+      description:
+        "This deployment of PyqVitAp is temporarily paused.",
+    };
+  }
   try {
     const paper: PaperResponse | null = await getPaper(params.id);
 
@@ -161,6 +172,9 @@ export async function generateMetadata({
   }
 }
 const PaperPage = async ({ params }: { params: { id: string } }) => {
+  if (MAINTENANCE_MODE || (await isMaintenanceMode())) {
+    return null;
+  }
   const paper = await getPaper(params.id);
   if (!paper) {
     notFound();
