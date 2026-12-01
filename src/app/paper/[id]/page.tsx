@@ -29,9 +29,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   if (MAINTENANCE_MODE || (await isMaintenanceMode())) {
     return {
-      title: "PyqVitAp — Deployment Temporarily Paused",
+      title: "PyqVitAp — Platform Temporarily Paused",
       description:
-        "This deployment of PyqVitAp is temporarily paused.",
+        "This platform is temporarily paused.",
     };
   }
   try {

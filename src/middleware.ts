@@ -27,8 +27,8 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>PyqVitAp — Deployment Temporarily Paused</title>
-  <meta name="description" content="This deployment of PyqVitAp is temporarily paused."/>
+  <title>PyqVitAp — Platform Temporarily Paused</title>
+  <meta name="description" content="This platform is temporarily paused."/>
   <link rel="icon" href="/assets/images/favicon.svg?v=4"/>
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon-v5.png"/>
   <link rel="preload" href="/assets/fonts/jostfont.ttf" as="font" type="font/ttf" crossorigin="anonymous"/>
@@ -781,29 +781,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 </head>
 <body>
   <div>
-    <!-- Running Marquee Announcement -->
-    <div class="announcement-bar">
-      <div class="announcement-inner">
-        <div class="notice-badge">
-          <span class="pulse-dot"></span>
-          <span class="notice-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-            Notice
-          </span>
-        </div>
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            <div class="marquee-item"><span>⏸️ This deployment is temporarily paused.</span><span>•</span></div>
-            <div class="marquee-item"><span>⏸️ This deployment is temporarily paused.</span><span>•</span></div>
-            <div class="marquee-item"><span>⏸️ This deployment is temporarily paused.</span><span>•</span></div>
-            <div class="marquee-item"><span>⏸️ This deployment is temporarily paused.</span><span>•</span></div>
-            <div class="marquee-item"><span>⏸️ This deployment is temporarily paused.</span><span>•</span></div>
-            <div class="marquee-item"><span>⏸️ This deployment is temporarily paused.</span><span>•</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Main Navigation Bar (Only Brand, GitHub, Theme, and Pyq App) -->
     <div class="navbar-wrapper">
       <nav class="navbar">
@@ -841,7 +818,7 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="10" y1="15" x2="10" y2="9"></line><line x1="14" y1="15" x2="14" y2="9"></line></svg>
       </div>
 
-      <h1 class="maintenance-title">This Deployment is Temporarily Paused</h1>
+      <h1 class="maintenance-title">This Platform is Temporarily Paused</h1>
     </div>
   </main>
 
@@ -968,11 +945,11 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
         return res.json().catch(function() { return {}; });
       }).then(function(data) {
         msg.style.display = "block";
-        msg.textContent = data.message || "This deployment is temporarily paused.";
+        msg.textContent = data.message || "This platform is temporarily paused.";
         input.value = "";
       }).catch(function() {
         msg.style.display = "block";
-        msg.textContent = "This deployment is temporarily paused.";
+        msg.textContent = "This platform is temporarily paused.";
       }).finally(function() {
         btn.disabled = false;
         btn.textContent = "Subscribe!";
@@ -998,7 +975,7 @@ export default async function middleware(request: NextRequest, event: NextFetchE
         JSON.stringify({
           success: false,
           message:
-            "This deployment of PyqVitAp is temporarily paused.",
+            "This platform is temporarily paused.",
         }),
         {
           status: 503,

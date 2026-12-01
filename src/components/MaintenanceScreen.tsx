@@ -14,7 +14,7 @@ export default function MaintenanceScreen() {
 
         {/* Main Heading */}
         <h1 className="font-jost text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
-          This Deployment is Temporarily Paused
+          This Platform is Temporarily Paused
         </h1>
       </div>
     </div>
