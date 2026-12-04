@@ -11,6 +11,7 @@ await import("./src/env.js");
 
 /** @type {import("next").NextConfig} */
 const config = {
+  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" } : {}),
   swcMinify: false,
   eslint: {
     ignoreDuringBuilds: true,

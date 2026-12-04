@@ -2,6 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { isAuthEnabled, isAuthorizedEmail } from "@/config/auth";
 import { isCloudinaryFallbackEnabled } from "@/config/media";
 import { MAINTENANCE_MODE, isMaintenanceMode } from "@/config/maintenance";
+import { getR2S3Config, s3GetObject, s3HeadObject } from "@/lib/storage/r2-s3";
 import { auth, createClerkClient } from "@clerk/nextjs/server";
 
 export const dynamic = "force-dynamic";
@@ -669,6 +670,34 @@ export async function GET(
           }
         }
       }
+    } else if (getR2S3Config()) {
+      // S3-compatible R2 fallback when running outside Cloudflare Workers (e.g., Azure VM / Node.js)
+      const s3Res = await s3GetObject(key, req.headers);
+      if (s3Res.status !== 404) {
+        const contentType = s3Res.headers.get("content-type") ?? inferContentType(key);
+        const cacheControl = getCacheControl(key, contentType);
+        const headers = new Headers();
+        headers.set("Content-Type", contentType);
+        headers.set("Cache-Control", cacheControl);
+        headers.set("Accept-Ranges", "bytes");
+        headers.set("X-Content-Type-Options", "nosniff");
+
+        for (const h of ["content-length", "content-range", "etag", "last-modified"]) {
+          const v = s3Res.headers.get(h);
+          if (v) headers.set(h, v);
+        }
+
+        if (s3Res.status === 304 || s3Res.status === 412 || s3Res.status === 416) {
+          return new Response(null, { status: s3Res.status, headers });
+        }
+
+        if (s3Res.ok && s3Res.body) {
+          headers.set("X-Cache", "MISS-R2-S3");
+          return new Response(s3Res.body, { status: s3Res.status, headers });
+        }
+
+        throw new Error(`R2 S3 returned status ${s3Res.status}`);
+      }
     }
   } catch (err) {
     r2Error = err;
@@ -962,6 +991,28 @@ export async function HEAD(
         }
 
         return new Response(null, { status: 200, headers });
+      }
+    } else if (getR2S3Config()) {
+      const s3Res = await s3HeadObject(key, req.headers);
+      if (s3Res.status !== 404) {
+        const contentType = s3Res.headers.get("content-type") ?? inferContentType(key);
+        const cacheControl = getCacheControl(key, contentType);
+        const headers = new Headers();
+        headers.set("Content-Type", contentType);
+        headers.set("Cache-Control", cacheControl);
+        headers.set("Accept-Ranges", "bytes");
+        headers.set("X-Content-Type-Options", "nosniff");
+        for (const h of ["content-length", "etag", "last-modified"]) {
+          const v = s3Res.headers.get(h);
+          if (v) headers.set(h, v);
+        }
+        if (s3Res.status === 304) {
+          return new Response(null, { status: 304, headers });
+        }
+        if (s3Res.ok) {
+          return new Response(null, { status: 200, headers });
+        }
+        throw new Error(`R2 S3 HEAD returned status ${s3Res.status}`);
       }
     }
   } catch (err) {
