@@ -17,7 +17,7 @@ ENV NEXT_PUBLIC_AUTH_ENABLED=false
 ENV NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_Y2xlcmsucHlxdml0YXAuc2l0ZSQ
 ENV NEXT_PUBLIC_POSTHOG_KEY=phc_xuizP7wS5d8kYLAp9sPC5EU3uGt5aFxucvwMB53mUTae
 ENV NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
-ENV NODE_OPTIONS=--max-old-space-size=2048
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 RUN corepack pnpm run build
 
