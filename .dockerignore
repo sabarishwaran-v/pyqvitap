@@ -1,6 +1,11 @@
 node_modules
-npm-debug.log
-.DS_Store
+.next
+.open-next
 .git
 .gitignore
 .env
+.env.*
+.dev.vars
+npm-debug.log
+.DS_Store
+*.pem
