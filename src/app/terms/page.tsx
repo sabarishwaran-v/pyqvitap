@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isAuthEnabled } from "@/config/auth";
 import {
   Scale,
   ShieldAlert,
@@ -11,13 +12,16 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Terms of Service | PyqVitAp",
   description:
     "Terms of Service, non-affiliation notice, academic fair use principles, and platform guidelines for PyqVitAp — an independent student archive.",
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const authEnabled = await isAuthEnabled();
   return (
     <div className="min-h-screen bg-[#F3F5FF] px-4 py-12 text-black dark:bg-[#070114] dark:text-white sm:px-6 md:px-8 lg:py-16">
       <div className="mx-auto max-w-4xl space-y-10">
@@ -34,7 +38,7 @@ export default function TermsPage() {
             Please read these Terms of Service carefully before accessing or using PyqVitAp. By accessing this platform, you agree to abide by these terms, intended to protect students, contributors, and the integrity of academic study.
           </p>
           <div className="font-play text-xs text-gray-500 dark:text-gray-400">
-            Last Updated: November 2026 &bull; Effective for all PyqVitAp visitors and members
+            Last Updated: December 2026 &bull; Effective for all PyqVitAp visitors and members
           </div>
         </div>
 
@@ -52,10 +56,16 @@ export default function TermsPage() {
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>
-                    By visiting, browsing, or utilizing any feature of <strong>PyqVitAp</strong> (&ldquo;the platform&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), you acknowledge that you have read, understood, and agreed to be bound by these Terms of Service and our accompanying <Link href="/disclaimer" className="text-[#562EE7] underline dark:text-[#A47DE5]">Disclaimer & Rights</Link>.
+                    By visiting, browsing, or utilizing any feature of <strong>PyqVitAp</strong> (&ldquo;the platform&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), you acknowledge that you have read, understood, and agreed to be bound by these Terms of Service, our{" "}
+                    {authEnabled && (
+                      <>
+                        <Link href="/privacy" className="text-[#562EE7] underline dark:text-[#A47DE5]">Privacy Policy</Link>, and our{" "}
+                      </>
+                    )}
+                    <Link href="/disclaimer" className="text-[#562EE7] underline dark:text-[#A47DE5]">Disclaimer & Rights</Link>.
                   </p>
                   <p>
-                    <strong>Open Academic Resource & No Account Requirement:</strong> PyqVitAp operates as an open-access revision archive dedicated to supporting students in their academic coursework and examination preparation. Browsing, searching, previewing, and downloading question papers do NOT require account creation, password registration, or the mandatory collection of student email addresses.
+                    <strong>Verified VIT-AP Institutional Access:</strong> Access to browse the question paper catalogue, search subjects, and view/download archived PDFs is restricted to verified members of VIT-AP University signing in via Clerk using an official institutional email address (<code>@vitapstudent.ac.in</code> or <code>@vitap.ac.in</code>).
                   </p>
                   <p>
                     If you do not agree to these terms, you must immediately discontinue your use of the platform.
@@ -177,7 +187,8 @@ export default function TermsPage() {
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>When using PyqVitAp, you strictly agree NOT to:</p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li>Use automated web crawlers, scrapers, bots, or extraction scripts to harvest the database or bypass rate limits without authorization.</li>
+                    <li>Share institutional login sessions, bypass domain allowlist verification, or redistribute authenticated media URLs to unauthorized external users.</li>
+                    <li>Use automated web crawlers, scrapers, bots, or extraction scripts to harvest the database, authenticated APIs, or bypass rate limits without authorization.</li>
                     <li>Attempt to disrupt, overload, or flood the service via Denial of Service (DoS/DDoS) attacks or automated request loops.</li>
                     <li>Engage in any form of academic misconduct, cheating during live examinations, or distributing materials intended to compromise active assessments.</li>
                     <li>Reverse-engineer or exploit security vulnerabilities in the platform infrastructure.</li>
@@ -253,6 +264,17 @@ export default function TermsPage() {
           >
             &larr; Back to Home
           </Link>
+          {authEnabled && (
+            <>
+              <span className="text-gray-400 dark:text-gray-600">&bull;</span>
+              <Link
+                href="/privacy"
+                className="font-play text-sm font-semibold text-[#562EE7] underline underline-offset-4 transition-colors hover:text-[#4531b3] dark:text-[#A47DE5] dark:hover:text-[#FFC6E8]"
+              >
+                Privacy Policy
+              </Link>
+            </>
+          )}
           <span className="text-gray-400 dark:text-gray-600">&bull;</span>
           <Link
             href="/disclaimer"
