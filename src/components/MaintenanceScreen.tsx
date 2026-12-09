@@ -85,10 +85,10 @@ export default function MaintenanceScreen() {
         {/* Return Section Card */}
         <div className="w-full max-w-sm rounded-2xl border border-purple-300/60 bg-white/70 px-6 py-5 shadow-sm backdrop-blur-sm dark:border-[#3A3745] dark:bg-[#130E1F]/80 mb-6 transition-colors">
           <h3 className="text-xs uppercase tracking-widest font-bold text-purple-700 dark:text-purple-300 mb-1.5">
-            Expected Return
+            Status
           </h3>
           <p className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
-            Before 9 October 2026
+            Scheduled Maintenance · Back Soon
           </p>
         </div>
 
