@@ -132,37 +132,20 @@ function getRuntimeCloudflareEnv(): Record<string, unknown> | undefined {
 }
 
 export async function isAuthEnabled(req?: Request | string): Promise<boolean> {
-  // Localhost preview & testing bypass:
-  // When testing locally on localhost or 127.0.0.1, bypass authentication so that
-  // all features (PDF preview, thumbnails, requests, uploads, tags) can be tested freely without production Clerk domain restriction.
-  if (typeof window !== "undefined") {
-    const host = window.location.hostname;
-    if (host.includes("localhost") || host.includes("127.0.0.1")) {
-      return false;
+  // Localhost preview & testing bypass (strictly disabled in production builds):
+  // Prevents forged Host / X-Forwarded-Host / mf-original-url headers from disabling auth in production.
+  if (process.env.NODE_ENV !== "production") {
+    if (typeof window !== "undefined") {
+      const host = window.location.hostname;
+      if (host.includes("localhost") || host.includes("127.0.0.1")) {
+        return false;
+      }
     }
-  }
 
-  if (req) {
-    const host = typeof req === "string" ? req : req.headers?.get("host") || "";
-    const mfUrl = typeof req === "string" ? "" : req.headers?.get("mf-original-url") || "";
-    const xHost = typeof req === "string" ? "" : req.headers?.get("x-forwarded-host") || "";
-    if (
-      host.includes("localhost") ||
-      host.includes("127.0.0.1") ||
-      mfUrl.includes("localhost") ||
-      mfUrl.includes("127.0.0.1") ||
-      xHost.includes("localhost") ||
-      xHost.includes("127.0.0.1")
-    ) {
-      return false;
-    }
-  } else {
-    try {
-      const { headers } = await import("next/headers");
-      const h = headers();
-      const host = h.get("host") || "";
-      const mfUrl = h.get("mf-original-url") || "";
-      const xHost = h.get("x-forwarded-host") || "";
+    if (req) {
+      const host = typeof req === "string" ? req : req.headers?.get("host") || "";
+      const mfUrl = typeof req === "string" ? "" : req.headers?.get("mf-original-url") || "";
+      const xHost = typeof req === "string" ? "" : req.headers?.get("x-forwarded-host") || "";
       if (
         host.includes("localhost") ||
         host.includes("127.0.0.1") ||
@@ -173,8 +156,26 @@ export async function isAuthEnabled(req?: Request | string): Promise<boolean> {
       ) {
         return false;
       }
-    } catch {
-      // Outside active Next.js request context (e.g. unit tests or build time)
+    } else {
+      try {
+        const { headers } = await import("next/headers");
+        const h = headers();
+        const host = h.get("host") || "";
+        const mfUrl = h.get("mf-original-url") || "";
+        const xHost = h.get("x-forwarded-host") || "";
+        if (
+          host.includes("localhost") ||
+          host.includes("127.0.0.1") ||
+          mfUrl.includes("localhost") ||
+          mfUrl.includes("127.0.0.1") ||
+          xHost.includes("localhost") ||
+          xHost.includes("127.0.0.1")
+        ) {
+          return false;
+        }
+      } catch {
+        // Outside active Next.js request context (e.g. unit tests or build time)
+      }
     }
   }
 
@@ -279,6 +280,12 @@ export function isProtectedPath(pathname: string): boolean {
     pathname.startsWith("/request") ||
     pathname.startsWith("/api/media/") ||
     pathname.startsWith("/api/papers") ||
+    pathname.startsWith("/api/paper-by-id") ||
+    pathname.startsWith("/api/course-list") ||
+    pathname.startsWith("/api/upcoming-papers") ||
+    pathname.startsWith("/api/related-subject") ||
+    pathname.startsWith("/api/slot-contribution") ||
+    pathname.startsWith("/api/report-tag") ||
     pathname.startsWith("/api/upload") ||
     pathname.startsWith("/api/request") ||
     pathname.startsWith("/api/user-papers") ||

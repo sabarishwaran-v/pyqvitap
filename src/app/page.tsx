@@ -3,7 +3,7 @@ import Faq from "@/components/screens/Faq";
 import Hero from "@/components/screens/Hero";
 import { isAuthEnabled } from "@/config/auth";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage({
   searchParams,

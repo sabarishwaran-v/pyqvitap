@@ -1039,10 +1039,11 @@ export default async function middleware(request: NextRequest, event: NextFetchE
   const authEnabled = await isAuthEnabled();
   const mfUrl = request.headers.get("mf-original-url") || "";
   const isLocalhost =
-    request.nextUrl.hostname === "localhost" ||
-    request.nextUrl.hostname === "127.0.0.1" ||
-    mfUrl.includes("localhost") ||
-    mfUrl.includes("127.0.0.1");
+    process.env.NODE_ENV !== "production" &&
+    (request.nextUrl.hostname === "localhost" ||
+      request.nextUrl.hostname === "127.0.0.1" ||
+      mfUrl.includes("localhost") ||
+      mfUrl.includes("127.0.0.1"));
 
   if (authEnabled && !isLocalhost) {
     const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;

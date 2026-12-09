@@ -29,28 +29,30 @@ export function AuthProvider({ authEnabled = false, children }: AuthProviderProp
     return <AuthModeProvider authEnabled={false}>{children}</AuthModeProvider>;
   }
 
-  // Detect localhost on both server (via headers) and client to ensure matching dev keys
+  // Detect localhost in non-production environments to use matching dev keys
   let isLocal = false;
-  try {
-    const headersList = headers();
-    const host = headersList.get("host") || "";
-    const mfUrl = headersList.get("mf-original-url") || "";
-    const xHost = headersList.get("x-forwarded-host") || "";
-    if (
-      host.includes("localhost") ||
-      host.includes("127.0.0.1") ||
-      mfUrl.includes("localhost") ||
-      mfUrl.includes("127.0.0.1") ||
-      xHost.includes("localhost") ||
-      xHost.includes("127.0.0.1")
-    ) {
-      isLocal = true;
-    }
-  } catch {
-    if (typeof window !== "undefined") {
-      const h = window.location.hostname;
-      if (h === "localhost" || h === "127.0.0.1") {
+  if (process.env.NODE_ENV !== "production") {
+    try {
+      const headersList = headers();
+      const host = headersList.get("host") || "";
+      const mfUrl = headersList.get("mf-original-url") || "";
+      const xHost = headersList.get("x-forwarded-host") || "";
+      if (
+        host.includes("localhost") ||
+        host.includes("127.0.0.1") ||
+        mfUrl.includes("localhost") ||
+        mfUrl.includes("127.0.0.1") ||
+        xHost.includes("localhost") ||
+        xHost.includes("127.0.0.1")
+      ) {
         isLocal = true;
+      }
+    } catch {
+      if (typeof window !== "undefined") {
+        const h = window.location.hostname;
+        if (h === "localhost" || h === "127.0.0.1") {
+          isLocal = true;
+        }
       }
     }
   }
