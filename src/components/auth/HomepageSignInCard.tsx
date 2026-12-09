@@ -647,15 +647,13 @@ export default function HomepageSignInCard() {
           // NEVER show an error while they are typing the domain, dots, or sub-parts.
           setDomainError(null);
         } else {
-          // The typed domain cannot possibly become @vitapstudent.ac.in
-          // (e.g. "@gmail.com", "@yahoo.com", "@outlook.com", "@vitap.ac.in")
+          // The typed domain cannot possibly become an allowed VIT-AP domain
+          // (e.g. "@gmail.com", "@yahoo.com", "@outlook.com")
           // Only show error once they fully complete an unrecognized domain with a TLD
           const isCompleteDomain =
             domain.includes(".") && (domain.split(".").pop()?.length ?? 0) >= 2;
           if (isCompleteDomain) {
-            setDomainError(
-              "Access restricted. Please use your official VIT-AP student email (@vitapstudent.ac.in)"
-            );
+            setDomainError("Not allowed. Please use only VIT-AP email.");
           } else {
             setDomainError(null);
           }
@@ -698,9 +696,7 @@ export default function HomepageSignInCard() {
       if (!isAuthorizedEmail(currentEmail)) {
         e.preventDefault();
         e.stopPropagation();
-        setDomainError(
-          "Access restricted. Please use your official VIT-AP student email (@vitapstudent.ac.in)"
-        );
+        setDomainError("Not allowed. Please use only VIT-AP email.");
         return;
       }
 

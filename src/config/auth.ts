@@ -11,6 +11,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export const ALLOWED_EMAIL_DOMAINS = [
   "vitapstudent.ac.in",
+  "vitap.ac.in",
 ] as const;
 
 // Backward-compatible alias for single-domain consumers
@@ -18,13 +19,14 @@ export const ALLOWED_EMAIL_DOMAIN = ALLOWED_EMAIL_DOMAINS[0];
 
 /**
  * Strict, case-insensitive verification that the email domain belongs exactly
- * to the authorized student domain:
+ * to an authorized VIT-AP University domain:
  * 1. vitapstudent.ac.in (students)
+ * 2. vitap.ac.in (faculty / staff)
  *
- * Prevents subdomain hijacking, suffix spoofing, lookalike attacks, and non-student access.
+ * Prevents subdomain hijacking, suffix spoofing, lookalike attacks, and non-university access.
  *
  * Allowed:   student@vitapstudent.ac.in
- * Denied:    faculty@vitap.ac.in
+ * Allowed:   faculty@vitap.ac.in
  * Denied:    student@gmail.com
  * Denied:    student@vitapstudent.ac.in.evil.com
  * Denied:    student@evilvitap.ac.in
@@ -62,7 +64,7 @@ export function getEmailValidationError(email: string): string | null {
   const atIndex = clean.lastIndexOf("@");
 
   if (atIndex === -1) {
-    return "Student email required (@vitapstudent.ac.in)";
+    return "VIT-AP email required (@vitapstudent.ac.in or @vitap.ac.in)";
   }
 
   if (atIndex === 0) {
@@ -70,7 +72,7 @@ export function getEmailValidationError(email: string): string | null {
   }
 
   if (atIndex === clean.length - 1) {
-    return "Please complete the student domain (@vitapstudent.ac.in)";
+    return "Please complete the VIT-AP domain (@vitapstudent.ac.in or @vitap.ac.in)";
   }
 
   if (clean.indexOf("@") !== atIndex) {
@@ -81,7 +83,7 @@ export function getEmailValidationError(email: string): string | null {
   const isMatch = (ALLOWED_EMAIL_DOMAINS as readonly string[]).includes(domain);
 
   if (!isMatch) {
-    return "Student email required. Use your @vitapstudent.ac.in account.";
+    return "Not allowed. Please use only VIT-AP email.";
   }
 
   return null;
