@@ -173,7 +173,7 @@ function Navbar() {
             </span>
           </Link>
 
-          {MAINTENANCE_MODE ? null : !MAINTENANCE_MODE && pathname === "/catalogue" ? (
+          {!MAINTENANCE_MODE && pathname === "/catalogue" ? (
             <SignedIn>
               <div className="relative ml-4 hidden xl:block">
                 <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
@@ -343,74 +343,51 @@ function Navbar() {
           </div>
         )}
 
-        {/* Navigation Actions */}
-        {MAINTENANCE_MODE ? (
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-4">
+        {}
+        <div
+          className={`${!MAINTENANCE_MODE && pathname === "/catalogue" ? "xl:flex" : "lg:flex"} hidden items-center gap-4`}
+        >
+          <SignedIn>
             <a
               href="https://github.com/sabarishwaran-v/pyqvitap"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View PyqVitAp on GitHub"
-              className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-[#3A3745] bg-[#e8e9ff] text-gray-700 shadow-sm transition hover:scale-105 hover:bg-slate-50 hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#562EE7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#B2B8FF] dark:bg-black dark:text-white dark:hover:bg-[#1A1823] dark:hover:text-white dark:focus-visible:ring-[#7480FF] dark:focus-visible:ring-offset-[#130E1F]"
+              className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#3A3745] bg-[#e8e9ff] text-gray-700 shadow-sm transition hover:scale-105 hover:bg-slate-50 hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#562EE7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#B2B8FF] dark:bg-black dark:text-white dark:hover:bg-[#1A1823] dark:hover:text-white dark:focus-visible:ring-[#7480FF] dark:focus-visible:ring-offset-[#130E1F] after:absolute after:-inset-1"
             >
-              <Github className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-gray-700 dark:text-white" />
+              <Github className="h-5 w-5 shrink-0 text-gray-700 dark:text-white" />
             </a>
+          </SignedIn>
 
-            <div className="rounded-full border border-[#3A3745] p-1">
-              <ModeToggle />
-            </div>
-
-            <div className="hidden max-w-[200px] md:block">
-              <PWAInstallButton alwaysShow />
-            </div>
+          <div className="rounded-full border border-[#3A3745] p-1">
+            <ModeToggle />
           </div>
-        ) : (
-          <>
-            <div
-              className={`${pathname === "/catalogue" ? "xl:flex" : "lg:flex"} hidden items-center gap-4`}
-            >
-              <SignedIn>
-                <a
-                  href="https://github.com/sabarishwaran-v/pyqvitap"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View PyqVitAp on GitHub"
-                  className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#3A3745] bg-[#e8e9ff] text-gray-700 shadow-sm transition hover:scale-105 hover:bg-slate-50 hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#562EE7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#B2B8FF] dark:bg-black dark:text-white dark:hover:bg-[#1A1823] dark:hover:text-white dark:focus-visible:ring-[#7480FF] dark:focus-visible:ring-offset-[#130E1F] after:absolute after:-inset-1"
-                >
-                  <Github className="h-5 w-5 shrink-0 text-gray-700 dark:text-white" />
-                </a>
-              </SignedIn>
 
-              <div className="rounded-full border border-[#3A3745] p-1">
-                <ModeToggle />
+          <SignedIn>
+            <div className="hidden max-w-[200px] md:block">
+              <PWAInstallButton />
+            </div>
+
+            <Link href={MAINTENANCE_MODE ? "/upload" : (pathname === "/upload" ? "/" : "/upload")}>
+              <div className="flex h-8 items-center gap-1 rounded-full border border-[#3A3745] bg-[#e8e9ff] px-2.5 py-1 text-xs font-semibold text-gray-700 transition hover:bg-slate-50 dark:bg-black dark:text-white dark:hover:bg-[#1A1823] sm:h-9 sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-sm md:h-10 md:gap-2 md:px-4 md:py-2 md:text-base">
+                <ArrowDownLeftIcon className="h-3.5 w-3.5 rotate-90 sm:h-4 sm:w-4" />
+                <span className="truncate">
+                  {MAINTENANCE_MODE ? "Upload Papers" : (pathname === "/upload" ? "Search Papers" : "Upload Papers")}
+                </span>
               </div>
-
-              <SignedIn>
-                <div className="hidden max-w-[200px] md:block">
-                  <PWAInstallButton />
-                </div>
-
-                <Link href={pathname === "/upload" ? "/" : "/upload"}>
-                  <div className="flex h-8 items-center gap-1 rounded-full border border-[#3A3745] bg-[#e8e9ff] px-2.5 py-1 text-xs font-semibold text-gray-700 transition hover:bg-slate-50 dark:bg-black dark:text-white dark:hover:bg-[#1A1823] sm:h-9 sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-sm md:h-10 md:gap-2 md:px-4 md:py-2 md:text-base">
-                    <ArrowDownLeftIcon className="h-3.5 w-3.5 rotate-90 sm:h-4 sm:w-4" />
-                    <span className="truncate">
-                      {pathname === "/upload" ? "Search Papers" : "Upload Papers"}
-                    </span>
-                  </div>
-                </Link>
-                <div className="flex items-center">
-                  <PyqvitapUserAvatar isDark={isDark} />
-                </div>
-              </SignedIn>
+            </Link>
+            <div className="flex items-center">
+              <PyqvitapUserAvatar isDark={isDark} />
             </div>
+          </SignedIn>
+        </div>
 
-            <div
-              className={`${pathname === "/catalogue" ? "xl:hidden" : "lg:hidden"} shrink-0`}
-            >
-              <FloatingNavbar onNavigate={() => void 0} />
-            </div>
-          </>
-        )}
+        {}
+        <div
+          className={`${!MAINTENANCE_MODE && pathname === "/catalogue" ? "xl:hidden" : "lg:hidden"} shrink-0`}
+        >
+          <FloatingNavbar onNavigate={() => void 0} />
+        </div>
       </div>
     </div>
   );
