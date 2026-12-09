@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, ExternalLink, Github } from "lucide-react";
+import { Mail, Github } from "lucide-react";
 import toast from "react-hot-toast";
 import type { ApiResponse } from '@/interface'
 import { useAuthMode } from "@/context/AuthModeContext";
@@ -43,7 +43,7 @@ export default function Footer() {
     <footer className="w-full overflow-hidden bg-gradient-to-b from-[#F3F5FF] to-[#A599CE] px-6 py-10 pt-16 md:pt-20 lg:pt-28 text-black dark:text-white dark:from-[#070114] dark:to-[#1F0234]">
       <div className="mx-auto flex max-w-7xl flex-col lg:flex-row justify-between gap-y-10 text-center lg:text-left mb-12">
         {/* Branding */}
-        <div className="flex w-full flex-col gap-3 lg:w-[32%] items-center lg:items-start">
+        <div className="flex w-full flex-col gap-3 lg:w-[45%] items-center lg:items-start">
           <Link
             href="/"
             className="bg-gradient-to-r from-[#562EE7] to-[rgba(116,128,255,0.8)] bg-clip-text font-jost text-4xl sm:text-5xl font-bold tracking-wide text-transparent dark:to-[#FFC6E8]"
@@ -55,31 +55,8 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Other Project: FFCS Mate */}
-        <div className="flex w-full flex-col gap-3 lg:w-[32%] items-center lg:items-start">
-          <h3 className="font-jost text-xl font-semibold text-black dark:text-white">
-            My Other Project
-          </h3>
-          <a
-            href="https://ffcsmate.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex w-full max-w-sm flex-col justify-between rounded-2xl border border-[#3A3745]/30 bg-white/40 p-4 backdrop-blur-sm transition-all duration-200 hover:border-[#562EE7] hover:bg-white/60 hover:shadow-md dark:border-[#3A3745] dark:bg-[#130E1F]/60 dark:hover:border-[#A47DE5] dark:hover:bg-[#1A1528]"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-jost text-lg font-bold text-[#562EE7] dark:text-[#FFC6E8] group-hover:underline">
-                FFCS Mate
-              </span>
-              <ExternalLink className="h-4 w-4 text-gray-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-gray-400" />
-            </div>
-            <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-300 text-left">
-              FFCS TimeTable Planner
-            </p>
-          </a>
-        </div>
-
         {/* Contact & Updates */}
-        <div className="flex w-full flex-col gap-3 lg:w-[30%] items-center lg:items-start">
+        <div className="flex w-full flex-col gap-3 lg:w-[34%] items-center lg:items-start">
           <h3 className="font-jost text-xl font-semibold text-black dark:text-white">
             Contact & Updates
           </h3>
