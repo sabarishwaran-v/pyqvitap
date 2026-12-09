@@ -27,8 +27,8 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>PyqVitAp — Under Maintenance</title>
-  <meta name="description" content="PyqVitAp is temporarily offline while we work on important improvements to the platform."/>
+  <title>PyqVitAp — Temporarily Paused</title>
+  <meta name="description" content="PyqVitAp is temporarily paused and currently unavailable. Normal access will resume soon."/>
   <link rel="icon" href="/assets/images/favicon.svg?v=4"/>
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=4"/>
   <link rel="preload" href="/assets/maintenance/poster.webp" as="image" type="image/webp"/>
@@ -455,7 +455,7 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
       .footer-col {
         align-items: flex-start;
         text-align: left;
-        width: 31%;
+        width: 48%;
       }
     }
     .footer-brand {
@@ -480,44 +480,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
       font-size: 20px;
       font-weight: 600;
       color: var(--footer-text);
-    }
-    .ffcs-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 100%;
-      max-width: 340px;
-      border-radius: 16px;
-      border: 1px solid var(--footer-card-border);
-      background: var(--footer-card-bg);
-      padding: 16px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .ffcs-card:hover {
-      border-color: var(--footer-card-hover-border);
-      background: var(--footer-card-hover-bg);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .ffcs-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-    .ffcs-title {
-      font-family: 'jost', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--footer-accent);
-    }
-    .ffcs-desc {
-      font-size: 12px;
-      color: var(--footer-muted);
-      margin-top: 6px;
-      text-align: left;
     }
     .contact-email {
       display: inline-flex;
@@ -678,25 +640,25 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
   <main class="main">
     <div class="content-box">
       <div class="poster-wrap">
-        <img id="lottie-poster" class="poster-img" src="/assets/maintenance/poster.webp" alt="PyqVitAp Under Maintenance" width="460" height="345" fetchpriority="high"/>
+        <img id="lottie-poster" class="poster-img" src="/assets/maintenance/poster.webp" alt="PyqVitAp Temporarily Paused" width="460" height="345" fetchpriority="high"/>
         <canvas id="lottie-canvas" class="lottie-canvas"></canvas>
       </div>
 
-      <h1 class="maintenance-title">Under Maintenance</h1>
-      <p class="subtitle">PyqVitAp is temporarily offline while we work on important improvements to the platform.</p>
+      <h1 class="maintenance-title">Website Temporarily Paused</h1>
+      <p class="subtitle">PyqVitAp is temporarily paused and currently unavailable to students.</p>
 
       <div class="why-box">
-        <h2 class="why-title">Why are we doing this?</h2>
-        <p class="why-desc">We’re using this maintenance period to fix underlying issues, improve performance, and strengthen reliability. We’re also making infrastructure improvements to help PyqVitAp handle more students, support a growing collection of question papers, and provide a smoother experience.</p>
+        <h2 class="why-title">What does this mean?</h2>
+        <p class="why-desc">This website has been temporarily paused while we manage platform updates and maintenance. All existing question papers and data remain safe, and normal access will resume once it is unpaused.</p>
       </div>
 
       <div class="return-card">
         <div class="return-label">Status</div>
-        <div class="return-val">Scheduled Maintenance &bull; Back Soon</div>
+        <div class="return-val">Temporarily Paused &bull; Back Soon</div>
       </div>
 
-      <p class="closing-note">We’re working to get everything back up as soon as possible. Thank you for your patience and support. 💜</p>
-      <p class="apology">We’re sorry for any inconvenience caused.</p>
+      <p class="closing-note">Thank you for your patience and support. 💜</p>
+      <p class="apology">We’ll be back online shortly.</p>
     </div>
   </main>
 
@@ -710,24 +672,12 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
           <p class="footer-brand-sub">Independent student-built platform for academic resource.</p>
         </div>
 
-        <!-- FFCS Mate Project Card -->
-        <div class="footer-col">
-          <h3 class="footer-col-title">My Other Project</h3>
-          <a class="ffcs-card" href="https://ffcsmate.vercel.app" target="_blank" rel="noopener noreferrer">
-            <div class="ffcs-header">
-              <span class="ffcs-title">FFCS Mate</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--footer-muted);"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            </div>
-            <p class="ffcs-desc">FFCS TimeTable Planner</p>
-          </a>
-        </div>
-
         <!-- Contact & Updates -->
         <div class="footer-col">
           <h3 class="footer-col-title">Contact & Updates</h3>
-          <a class="contact-email" href="mailto:pyqvitap@gmail.com">
+          <a class="contact-email" href="mailto:support@pyqvitap.site">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-            <span>pyqvitap@gmail.com</span>
+            <span>support@pyqvitap.site</span>
           </a>
           <form id="subscribe-form" class="subscribe-box" onsubmit="event.preventDefault(); handleSubscribe();">
             <input id="sub-email" class="subscribe-input" type="email" placeholder="Enter Your Email" required/>
@@ -803,7 +753,7 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
         input.value = "";
       }).catch(function() {
         msg.style.display = "block";
-        msg.textContent = "PyqVitAp is currently undergoing maintenance. Subscriptions will resume shortly.";
+        msg.textContent = "PyqVitAp is temporarily paused. Subscriptions will resume shortly.";
       }).finally(function() {
         btn.disabled = false;
         btn.textContent = "Subscribe!";
@@ -878,7 +828,7 @@ export default async function middleware(request: NextRequest, event: NextFetchE
         JSON.stringify({
           success: false,
           message:
-            "PyqVitAp is currently undergoing scheduled maintenance. Please check back shortly.",
+            "PyqVitAp is temporarily paused. Please check back shortly.",
         }),
         {
           status: 503,
