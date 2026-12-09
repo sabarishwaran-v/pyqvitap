@@ -2,8 +2,7 @@
 
 import React, { useEffect, useState, useTransition } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { AlertTriangle, RotateCcw, Home, ArrowLeft } from "lucide-react";
+import { AlertTriangle, RotateCcw, Home } from "lucide-react";
 
 interface AppErrorViewProps {
   error?: Error & { digest?: string };
@@ -11,6 +10,17 @@ interface AppErrorViewProps {
   title?: string;
   description?: string;
   isGlobal?: boolean;
+}
+
+function isRecoverableNavigationError(error?: Error): boolean {
+  const message = error?.message ?? "";
+  return (
+    error?.name === "ChunkLoadError" ||
+    message.includes("ChunkLoadError") ||
+    message.includes("Loading chunk") ||
+    message.includes("Failed to fetch dynamically imported module") ||
+    message.includes("within the <ClerkProvider />")
+  );
 }
 
 export default function AppErrorView({
@@ -22,6 +32,7 @@ export default function AppErrorView({
 }: AppErrorViewProps) {
   const [isRetrying, startTransition] = useTransition();
   const [retryCount, setRetryCount] = useState(0);
+  const needsHardReload = isRecoverableNavigationError(error);
 
   useEffect(() => {
     // Log sanitized error details for client-side observability without exposing secrets
@@ -29,16 +40,30 @@ export default function AppErrorView({
       message: error?.message,
       digest: error?.digest,
     });
-  }, [error]);
+
+    if (needsHardReload && typeof window !== "undefined") {
+      try {
+        const key = "pyqvitap:auto-reload-at";
+        const lastReload = Number(window.sessionStorage.getItem(key) ?? "0");
+        if (Date.now() - lastReload > 15_000) {
+          window.sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+        }
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
+    }
+  }, [error, needsHardReload]);
 
   const handleRetry = () => {
     if (isRetrying) return;
-    setRetryCount((prev) => prev + 1);
+    const nextCount = retryCount + 1;
+    setRetryCount(nextCount);
     startTransition(() => {
-      if (reset) {
-        reset();
-      } else {
+      if (needsHardReload || nextCount > 1 || !reset) {
         window.location.reload();
+      } else {
+        reset();
       }
     });
   };
@@ -100,13 +125,13 @@ export default function AppErrorView({
               <span>{isRetrying ? "Retrying..." : "Retry"}</span>
             </button>
 
-            <Link
+            <a
               href="/"
               className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white/80 px-5 py-3 text-sm font-semibold text-zinc-800 shadow-sm transition hover:bg-zinc-50 active:scale-[0.98] dark:border-purple-500/30 dark:bg-[#181033] dark:text-zinc-200 dark:hover:bg-[#201642]"
             >
               <Home className="h-4 w-4" />
               <span>Return Home</span>
-            </Link>
+            </a>
           </div>
 
           {retryCount > 1 && (
