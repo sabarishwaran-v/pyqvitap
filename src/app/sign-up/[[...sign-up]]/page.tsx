@@ -49,7 +49,8 @@ export default function SignUpPage({
           </span>
         </Link>
         <p className="mt-2 text-xs font-medium text-zinc-400">
-          Create an account using your <span className="text-purple-300 font-semibold">@vitapstudent.ac.in</span> email
+          Create an account using your <span className="text-purple-300 font-semibold">@vitapstudent.ac.in</span> or{" "}
+          <span className="text-purple-300 font-semibold">@vitap.ac.in</span> email
         </p>
       </div>
 

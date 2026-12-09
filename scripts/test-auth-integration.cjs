@@ -55,18 +55,17 @@ function test(name, fn) {
 test("1. Permitted University Domains Allowlist", () => {
   assert.deepStrictEqual(
     Array.from(ALLOWED_EMAIL_DOMAINS),
-    ["vitapstudent.ac.in"],
-    "Must permit strictly vitapstudent.ac.in"
+    ["vitapstudent.ac.in", "vitap.ac.in"],
+    "Must permit vitapstudent.ac.in and vitap.ac.in"
   );
   assert.strictEqual(ALLOWED_EMAIL_DOMAIN, "vitapstudent.ac.in");
 
-  // Valid student email
+  // Valid VIT-AP student and faculty emails
   assert.strictEqual(isAuthorizedEmail("21bce1084@vitapstudent.ac.in"), true);
-  // Denied faculty email (restricted to students only)
-  assert.strictEqual(isAuthorizedEmail("faculty.name@vitap.ac.in"), false);
+  assert.strictEqual(isAuthorizedEmail("faculty.name@vitap.ac.in"), true);
   // Case insensitivity
   assert.strictEqual(isAuthorizedEmail("Student@VITAPSTUDENT.AC.IN"), true);
-  assert.strictEqual(isAuthorizedEmail("Professor@VITAP.AC.IN"), false);
+  assert.strictEqual(isAuthorizedEmail("Professor@VITAP.AC.IN"), true);
 
   // Rejected public providers
   assert.strictEqual(isAuthorizedEmail("user@gmail.com"), false);
@@ -98,15 +97,14 @@ test("2. Real-time Domain Validation Error Messages", () => {
 
   // Valid inputs return null
   assert.strictEqual(getEmailValidationError("student@vitapstudent.ac.in"), null);
-  // Non-student university domains return error
-  assert.strictEqual(getEmailValidationError("faculty@vitap.ac.in")?.includes("@vitapstudent.ac.in"), true);
+  assert.strictEqual(getEmailValidationError("faculty@vitap.ac.in"), null);
 
   // Incomplete / non-university domains return descriptive error
   const errGmail = getEmailValidationError("student@gmail.com");
-  assert(errGmail && errGmail.includes("@vitapstudent.ac.in"));
+  assert.strictEqual(errGmail, "Not allowed. Please use only VIT-AP email.");
 
   const errNoAt = getEmailValidationError("student");
-  assert(errNoAt && errNoAt.includes("@vitapstudent.ac.in"));
+  assert(errNoAt && errNoAt.includes("VIT-AP"));
 
   const errTrailingAt = getEmailValidationError("student@");
   assert(errTrailingAt && errTrailingAt.includes("domain"));
