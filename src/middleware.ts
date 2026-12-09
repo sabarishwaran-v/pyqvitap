@@ -79,13 +79,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
       --nav-btn-hover: #ffffff;
       --nav-btn-text: #374151;
       --nav-brand-grad: linear-gradient(to right, #562EE7, rgba(116, 128, 255, 0.8));
-      --marquee-bg: linear-gradient(to right, #fffbeb, #fef3c7, #fffbeb);
-      --marquee-border: rgba(245, 158, 11, 0.3);
-      --marquee-notice-bg: #fffbeb;
-      --marquee-badge-bg: rgba(245, 158, 11, 0.15);
-      --marquee-badge-text: #b45309;
-      --marquee-text: #d97706;
-      --marquee-dot: #eab308;
       --card-bg: rgba(255, 255, 255, 0.7);
       --card-border: rgba(168, 85, 247, 0.4);
       --card-return-label: #7e22ce;
@@ -114,13 +107,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
       --nav-btn-hover: #1A1823;
       --nav-btn-text: #ffffff;
       --nav-brand-grad: linear-gradient(to right, #562EE7, #FFC6E8);
-      --marquee-bg: linear-gradient(to right, #1a1505, #141004, #1a1505);
-      --marquee-border: rgba(234, 179, 8, 0.3);
-      --marquee-notice-bg: #1a1505;
-      --marquee-badge-bg: rgba(234, 179, 8, 0.2);
-      --marquee-badge-text: #fde047;
-      --marquee-text: #facc15;
-      --marquee-dot: #eab308;
       --card-bg: rgba(19, 14, 31, 0.8);
       --card-border: #3A3745;
       --card-return-label: #d8b4fe;
@@ -152,86 +138,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
     }
     .font-jost { font-family: 'jost', -apple-system, sans-serif; }
     .font-play { font-family: 'play', -apple-system, sans-serif; }
-
-    /* Top Marquee Announcement */
-    .announcement-bar {
-      position: relative;
-      z-index: 55;
-      width: 100%;
-      overflow: hidden;
-      border-bottom: 1px solid var(--marquee-border);
-      background: var(--marquee-bg);
-      padding: 8px 0;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--marquee-text);
-      transition: background 0.2s ease;
-    }
-    .announcement-inner {
-      display: flex;
-      width: 100%;
-      align-items: center;
-    }
-    .notice-badge {
-      z-index: 10;
-      display: flex;
-      flex-shrink: 0;
-      align-items: center;
-      gap: 6px;
-      background: var(--marquee-notice-bg);
-      padding-left: 16px;
-      padding-right: 12px;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--marquee-dot);
-      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-    .notice-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border-radius: 9999px;
-      background: var(--marquee-badge-bg);
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--marquee-badge-text);
-    }
-    .marquee-viewport {
-      flex: 1;
-      overflow: hidden;
-    }
-    .marquee-track {
-      display: inline-flex;
-      white-space: nowrap;
-      will-change: transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: translate3d(0, 0, 0);
-      animation: marquee 55s linear infinite;
-    }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-    @keyframes marquee {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--marquee-text);
-      margin-right: 32px;
-    }
 
     /* Navbar */
     .navbar-wrapper {
@@ -729,29 +635,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 </head>
 <body>
   <div>
-    <!-- Running Marquee Announcement -->
-    <div class="announcement-bar">
-      <div class="announcement-inner">
-        <div class="notice-badge">
-          <span class="pulse-dot"></span>
-          <span class="notice-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-            Notice
-          </span>
-        </div>
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
-            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
-            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
-            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
-            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
-            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Main Navigation Bar -->
     <div class="navbar-wrapper">
       <nav class="navbar">
