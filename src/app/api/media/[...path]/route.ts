@@ -1,7 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { isAuthEnabled, isAuthorizedEmail } from "@/config/auth";
 import { isCloudinaryFallbackEnabled } from "@/config/media";
-import { MAINTENANCE_MODE, isMaintenanceMode } from "@/config/maintenance";
 import { getR2S3Config, s3GetObject, s3HeadObject } from "@/lib/storage/r2-s3";
 import { auth, createClerkClient } from "@clerk/nextjs/server";
 
@@ -360,22 +359,6 @@ export async function GET(
   req: Request,
   { params }: { params: { path: string[] } }
 ) {
-  if (MAINTENANCE_MODE || (await isMaintenanceMode())) {
-    return new Response(
-      JSON.stringify({
-        error: "Service Unavailable",
-        message: "This platform is temporarily paused.",
-      }),
-      {
-        status: 503,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "no-store, max-age=0",
-        },
-      }
-    );
-  }
-
   const authResponse = await verifyMediaAuth(req);
   if (authResponse) {
     return authResponse;
@@ -939,13 +922,6 @@ export async function HEAD(
   req: Request,
   { params }: { params: { path: string[] } }
 ) {
-  if (MAINTENANCE_MODE || (await isMaintenanceMode())) {
-    return new Response(null, {
-      status: 503,
-      headers: { "Cache-Control": "no-store, max-age=0" },
-    });
-  }
-
   const authResponse = await verifyMediaAuth(req);
   if (authResponse) {
     return new Response(null, { status: authResponse.status });

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Download } from "lucide-react";
-import toast from "react-hot-toast";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -13,11 +12,7 @@ interface BeforeInstallPromptEvent extends Event {
   }>;
 }
 
-interface PWAInstallButtonProps {
-  alwaysShow?: boolean;
-}
-
-const PWAInstallButton = ({ alwaysShow = false }: PWAInstallButtonProps) => {
+const PWAInstallButton = () => {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [canInstall, setCanInstall] = useState(false);
@@ -46,10 +41,7 @@ const PWAInstallButton = ({ alwaysShow = false }: PWAInstallButtonProps) => {
   }, []);
 
   const handleInstall = async () => {
-    if (!deferredPrompt) {
-      toast("Install PyqVitAp using your browser's Install / Add to Home Screen option.");
-      return;
-    }
+    if (!deferredPrompt) return;
     await deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
     if (outcome === "accepted") {
@@ -58,7 +50,7 @@ const PWAInstallButton = ({ alwaysShow = false }: PWAInstallButtonProps) => {
     }
   };
 
-  if (!canInstall && !alwaysShow) return null;
+  if (!canInstall) return null;
 
   return (
     <>

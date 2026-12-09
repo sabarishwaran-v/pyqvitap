@@ -27,10 +27,11 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>PyqVitAp — Platform Temporarily Paused</title>
-  <meta name="description" content="This platform is temporarily paused."/>
+  <title>PyqVitAp — Under Maintenance</title>
+  <meta name="description" content="PyqVitAp is temporarily offline while we work on important improvements to the platform."/>
   <link rel="icon" href="/assets/images/favicon.svg?v=4"/>
-  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon-v5.png"/>
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=4"/>
+  <link rel="preload" href="/assets/maintenance/poster.webp" as="image" type="image/webp"/>
   <link rel="preload" href="/assets/fonts/jostfont.ttf" as="font" type="font/ttf" crossorigin="anonymous"/>
   <script>
     (function() {
@@ -332,64 +333,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
       height: 15px;
       flex-shrink: 0;
     }
-    .nav-github-circle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 9999px;
-      border: 1px solid var(--navbar-border);
-      background: var(--nav-btn-bg);
-      color: var(--nav-btn-text);
-      text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-    }
-    .nav-github-circle:hover {
-      transform: scale(1.05);
-      background: var(--nav-btn-hover);
-      color: #000000;
-    }
-    html.dark .nav-github-circle:hover {
-      background: #1A1823;
-      color: #ffffff;
-    }
-    .nav-pwa-btn {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 9999px;
-      border: 1px solid var(--navbar-border);
-      background: var(--nav-btn-bg);
-      color: var(--nav-btn-text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    @media (min-width: 768px) {
-      .nav-pwa-btn {
-        display: inline-flex;
-      }
-    }
-    .nav-pwa-btn:hover {
-      background: var(--nav-btn-hover);
-    }
-    html.dark .nav-pwa-btn:hover {
-      background: #1A1823;
-    }
-    .nav-pwa-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      object-fit: cover;
-    }
-    @media (max-width: 640px) {
-      .nav-github-circle { width: 36px; height: 36px; }
-    }
     .desktop-only { display: none; }
     @media (min-width: 900px) {
       .desktop-only { display: inline-flex; }
@@ -446,57 +389,62 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
     /* Main Section */
     .main {
       flex: 1;
-      min-height: 55vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 48px 16px;
+      padding: 32px 16px 48px;
       text-align: center;
     }
     .content-box {
       width: 100%;
-      max-width: 640px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       align-items: center;
       margin: 0 auto;
     }
-    .pause-badge-wrap {
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--footer-accent);
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
     }
-    @media (min-width: 640px) {
-      .pause-badge-wrap {
-        width: 80px;
-        height: 80px;
-        border-radius: 24px;
-      }
+    .poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.5s ease-in-out;
+      z-index: 1;
+    }
+    .lottie-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      z-index: 2;
+      pointer-events: none;
     }
     h1.maintenance-title {
       font-family: 'jost', sans-serif;
-      font-size: 26px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.2;
       color: var(--page-text);
+      margin-bottom: 12px;
     }
     @media (min-width: 640px) {
-      h1.maintenance-title { font-size: 38px; }
-    }
-    @media (min-width: 768px) {
-      h1.maintenance-title { font-size: 46px; }
+      h1.maintenance-title { font-size: 42px; }
     }
     .subtitle {
       font-size: 15px;
@@ -781,7 +729,30 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 </head>
 <body>
   <div>
-    <!-- Main Navigation Bar (Only Brand, GitHub, Theme, and Pyq App) -->
+    <!-- Running Marquee Announcement -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <div class="notice-badge">
+          <span class="pulse-dot"></span>
+          <span class="notice-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+            Notice
+          </span>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
+            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
+            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
+            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
+            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
+            <div class="marquee-item"><span>🚧 PyqVitAp is currently under maintenance. We expect to be back before 9 October 2026.</span><span>•</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
     <div class="navbar-wrapper">
       <nav class="navbar">
         <div class="nav-left">
@@ -789,10 +760,19 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
             <img class="brand-logo" src="/assets/images/navbar_logo.png?v=5" alt="PyqVitAp Logo" width="48" height="48"/>
             <span class="brand-title">PyqVitAp</span>
           </a>
+          <a class="nav-btn desktop-only" href="/pinned">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"></line><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path></svg>
+            <span>Pin Subjects</span>
+          </a>
+          <a class="nav-btn desktop-only" href="/request">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <span>Request Paper</span>
+          </a>
         </div>
         <div class="nav-actions">
-          <a class="nav-github-circle" href="https://github.com/sabarishwaran-v/pyqvitap" target="_blank" rel="noopener noreferrer" aria-label="View PyqVitAp on GitHub" title="View PyqVitAp on GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+          <a class="nav-btn desktop-only" href="https://github.com/sabarishwaran-v/pyqvitap" target="_blank" rel="noopener noreferrer" title="Star us on GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            <span>⭐ us on GitHub</span>
           </a>
           <div class="theme-switch-wrap">
             <button id="theme-toggle" class="theme-switch-btn" type="button" aria-label="Toggle theme">
@@ -802,23 +782,38 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
               </span>
             </button>
           </div>
-          <button id="pwa-install-btn" class="nav-pwa-btn" type="button" aria-label="Install Pyq App">
-            <img class="nav-pwa-icon" src="/assets/icons/icon-192x192-v5.png" alt="Pyq App" width="24" height="24"/>
-            <span>Pyq App</span>
-          </button>
+          <a class="nav-btn nav-upload" href="/upload" title="Upload Papers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(90deg);"><line x1="17" y1="7" x2="7" y2="17"></line><polyline points="17 17 7 17 7 7"></polyline></svg>
+            <span class="nav-upload-text">Upload Papers</span>
+          </a>
         </div>
       </nav>
     </div>
   </div>
 
-  <!-- Main Paused Deployment Body -->
+  <!-- Main Maintenance Body -->
   <main class="main">
     <div class="content-box">
-      <div class="pause-badge-wrap" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="10" y1="15" x2="10" y2="9"></line><line x1="14" y1="15" x2="14" y2="9"></line></svg>
+      <div class="poster-wrap">
+        <img id="lottie-poster" class="poster-img" src="/assets/maintenance/poster.webp" alt="PyqVitAp Under Maintenance" width="460" height="345" fetchpriority="high"/>
+        <canvas id="lottie-canvas" class="lottie-canvas"></canvas>
       </div>
 
-      <h1 class="maintenance-title">This Platform is Temporarily Paused</h1>
+      <h1 class="maintenance-title">Under Maintenance</h1>
+      <p class="subtitle">PyqVitAp is temporarily offline while we work on important improvements to the platform.</p>
+
+      <div class="why-box">
+        <h2 class="why-title">Why are we doing this?</h2>
+        <p class="why-desc">We’re using this maintenance period to fix underlying issues, improve performance, and strengthen reliability. We’re also making infrastructure improvements to help PyqVitAp handle more students, support a growing collection of question papers, and provide a smoother experience.</p>
+      </div>
+
+      <div class="return-card">
+        <div class="return-label">Status</div>
+        <div class="return-val">Scheduled Maintenance &bull; Back Soon</div>
+      </div>
+
+      <p class="closing-note">We’re working to get everything back up as soon as possible. Thank you for your patience and support. 💜</p>
+      <p class="apology">We’re sorry for any inconvenience caused.</p>
     </div>
   </main>
 
@@ -847,9 +842,9 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
         <!-- Contact & Updates -->
         <div class="footer-col">
           <h3 class="footer-col-title">Contact & Updates</h3>
-          <a class="contact-email" href="mailto:support@pyqvitap.site">
+          <a class="contact-email" href="mailto:pyqvitap@gmail.com">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-            <span>support@pyqvitap.site</span>
+            <span>pyqvitap@gmail.com</span>
           </a>
           <form id="subscribe-form" class="subscribe-box" onsubmit="event.preventDefault(); handleSubscribe();">
             <input id="sub-email" class="subscribe-input" type="email" placeholder="Enter Your Email" required/>
@@ -875,17 +870,17 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 
       <div class="footer-disclaimer-box">
         <p>This is an independent website built by a student. It is not affiliated with, endorsed by, or operated by VIT-AP University.</p>
-        <p>Rights to the underlying materials remain with their respective owners.</p>
+        <p>This website is created solely to help students by providing easy access to previous year question papers and related academic resources.</p>
+        <p>VIT-AP University, its faculty, and administration are not responsible for the content, accuracy, or availability of the material on this site.</p>
+        <p>Question papers and related content may originate from publicly accessible institutional resources, including VIT-AP DSpace. Rights to the underlying materials remain with their respective owners.</p>
       </div>
 
       <div class="disclaimer-btn-wrap" style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
         <a class="disclaimer-btn" href="/terms">Terms of Service</a>
         <span style="color: var(--footer-card-border); font-size: 12px;">&bull;</span>
+        <a class="disclaimer-btn" href="/privacy">Privacy Policy</a>
+        <span style="color: var(--footer-card-border); font-size: 12px;">&bull;</span>
         <a class="disclaimer-btn" href="/disclaimer">Disclaimer &amp; Rights</a>
-      </div>
-
-      <div style="margin-top: 12px; display: flex; justify-content: center;">
-        <a href="https://github.com/sabarishwaran-v/pyqvitap/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; border-radius: 9999px; background: rgba(86, 46, 231, 0.14); padding: 2px 10px; font-family: 'play', sans-serif; font-size: 11px; font-weight: 600; color: var(--footer-accent); text-decoration: none;">v1.1.0</a>
       </div>
     </div>
   </footer>
@@ -901,30 +896,6 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
         } catch (e) {}
       });
     }
-
-    // PWA Install ("Pyq App") Button Logic
-    (function initPwaInstall() {
-      var deferredPrompt = null;
-      var pwaBtn = document.getElementById("pwa-install-btn");
-      window.addEventListener("beforeinstallprompt", function(e) {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
-      if (pwaBtn) {
-        pwaBtn.addEventListener("click", function() {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function(choice) {
-              if (choice && choice.outcome === "accepted") {
-                deferredPrompt = null;
-              }
-            });
-          } else {
-            alert("To install PyqVitAp as an app, use your browser's Install App or Add to Home Screen option.");
-          }
-        });
-      }
-    })();
 
     // Email Subscription Handler
     function handleSubscribe() {
@@ -945,16 +916,47 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
         return res.json().catch(function() { return {}; });
       }).then(function(data) {
         msg.style.display = "block";
-        msg.textContent = data.message || "This platform is temporarily paused.";
+        msg.textContent = data.message || "Thank you for subscribing!";
         input.value = "";
       }).catch(function() {
         msg.style.display = "block";
-        msg.textContent = "This platform is temporarily paused.";
+        msg.textContent = "PyqVitAp is currently undergoing maintenance. Subscriptions will resume shortly.";
       }).finally(function() {
         btn.disabled = false;
         btn.textContent = "Subscribe!";
       });
     }
+
+    // Optional DotLottie Dynamic Hydration
+    (function initLottie() {
+      var script = document.createElement("script");
+      script.src = "/assets/maintenance/player.js";
+      script.async = true;
+      script.onload = function() {
+        try {
+          if (window.DotLottie) {
+            var canvas = document.getElementById("lottie-canvas");
+            var poster = document.getElementById("lottie-poster");
+            if (!canvas || !poster) return;
+            var player = new window.DotLottie({
+              canvas: canvas,
+              src: "/assets/maintenance/iGV0il5M4W.lottie",
+              loop: true,
+              autoplay: true
+            });
+            var onReady = function() {
+              poster.style.opacity = "0";
+              canvas.style.opacity = "1";
+            };
+            player.addEventListener("render", onReady);
+            player.addEventListener("play", onReady);
+          }
+        } catch (e) {
+          console.warn("DotLottie player fallback active:", e);
+        }
+      };
+      document.head.appendChild(script);
+    })();
   </script>
 </body>
 </html>`;
@@ -964,18 +966,36 @@ export default async function middleware(request: NextRequest, event: NextFetchE
   const maintenanceActive = await isMaintenanceMode();
 
   if (maintenanceActive || MAINTENANCE_MODE) {
-    // 1. Allow health endpoint required for monitoring
+    // 1. Allow static assets, images, icons, and web manifests
+    if (
+      pathname.startsWith("/_next") ||
+      pathname.startsWith("/assets") ||
+      pathname === "/favicon.ico" ||
+      pathname === "/robots.txt" ||
+      pathname === "/sitemap.xml" ||
+      pathname === "/manifest.webmanifest" ||
+      /\.[a-zA-Z0-9]+$/.test(pathname)
+    ) {
+      return NextResponse.next();
+    }
+
+    // 2. Allow health/infrastructure endpoints required for monitoring
     if (pathname === "/api/health") {
       return NextResponse.next();
     }
 
-    // 2. Block ALL other API endpoints (including /api/media/...pdf, /api/papers, etc.) BEFORE static extension checks
+    // 3. Allow admin endpoints if any exist
+    if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
+      return NextResponse.next();
+    }
+
+    // 4. Return 503 Service Unavailable for all other API endpoints
     if (pathname.startsWith("/api/")) {
       return new NextResponse(
         JSON.stringify({
           success: false,
           message:
-            "This platform is temporarily paused.",
+            "PyqVitAp is currently undergoing scheduled maintenance. Please check back shortly.",
         }),
         {
           status: 503,
@@ -988,20 +1008,7 @@ export default async function middleware(request: NextRequest, event: NextFetchE
       );
     }
 
-    // 3. Allow UI static assets, icons, fonts, and web manifests (never .pdf)
-    if (
-      pathname.startsWith("/_next") ||
-      pathname.startsWith("/assets") ||
-      pathname === "/favicon.ico" ||
-      pathname === "/robots.txt" ||
-      pathname === "/sitemap.xml" ||
-      pathname === "/manifest.webmanifest" ||
-      (/\.[a-zA-Z0-9]+$/.test(pathname) && !pathname.toLowerCase().endsWith(".pdf"))
-    ) {
-      return NextResponse.next();
-    }
-
-    // 4. Explicit public pause exception: allow legal/disclaimer pages linked in Footer
+    // 5. Explicit public maintenance exception: allow legal and unsubscribe pages to render normally
     if (
       pathname === "/disclaimer" ||
       pathname === "/disclaimer/" ||
@@ -1015,7 +1022,10 @@ export default async function middleware(request: NextRequest, event: NextFetchE
       return NextResponse.next();
     }
 
-    // 5. Return edge-terminated paused HTML directly for ALL page requests (/, /catalogue, /paper/*, /pinned, /request, /upload, etc.)
+    // 6. Return edge-terminated maintenance HTML directly for all page requests.
+    // This allows OpenNext (worker.js) to detect `reqOrResp instanceof Response`
+    // and terminate immediately at the Cloudflare edge without importing or booting
+    // the heavy Next.js server runtime (.open-next/server-functions/default/handler.mjs).
     return new NextResponse(MAINTENANCE_HTML, {
       status: 200,
       headers: {
