@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isAuthEnabled } from "@/config/auth";
 import {
   ShieldAlert,
   ShieldCheck,
@@ -11,13 +12,16 @@ import {
   Mail,
 } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Disclaimer & Rights | PyqVitAp",
   description:
     "Disclaimer, intellectual property notices, attribution, and contact information for PyqVitAp — an independent student-built platform for academic resource.",
 };
 
-export default function DisclaimerPage() {
+export default async function DisclaimerPage() {
+  const authEnabled = await isAuthEnabled();
   return (
     <div className="min-h-screen bg-[#F3F5FF] px-4 py-12 text-black dark:bg-[#070114] dark:text-white sm:px-6 md:px-8 lg:py-16">
       <div className="mx-auto max-w-4xl space-y-10">
@@ -86,7 +90,7 @@ export default function DisclaimerPage() {
             </div>
           </section>
 
-          {/* Section 3: Open Access & Zero Credential Harvesting */}
+          {/* Section 3: Verified Institutional Access & Zero Password Harvesting */}
           <section className="rounded-2xl border border-gray-200 bg-white/70 p-6 shadow-sm backdrop-blur-sm dark:border-[#3A3745] dark:bg-[#130E1F]/70 sm:p-8">
             <div className="flex items-start gap-4">
               <div className="rounded-xl bg-[#562EE7]/10 p-3 text-[#562EE7] dark:bg-[#A47DE5]/15 dark:text-[#A47DE5]">
@@ -94,14 +98,14 @@ export default function DisclaimerPage() {
               </div>
               <div className="space-y-3">
                 <h2 className="font-jost text-xl font-bold sm:text-2xl">
-                  3. Open Access & Zero Student Credential Harvesting
+                  3. Verified Institutional Access &amp; Zero Password Harvesting
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>
-                    <strong>No Credential Requirement:</strong> PyqVitAp does not require, solicit, collect, harvest, or store student login credentials, passwords, or institutional email accounts to browse, view, or download past examination papers. All cataloged materials are open for personal academic study.
+                    <strong>VIT-AP Email Verification Only:</strong> To restrict archived question papers exclusively to the university community, PyqVitAp requires sign-in through <strong>Clerk</strong> using an official <code>@vitapstudent.ac.in</code> or <code>@vitap.ac.in</code> email address. Authentication uses passwordless email OTP or OAuth &mdash; PyqVitAp never asks for, collects, or stores your VTOP password, portal credentials, or academic records.
                   </p>
                   <p>
-                    <strong>Zero Commercial Data Selling:</strong> PyqVitAp has never and will never sell, lease, or distribute student information to third-party marketing companies, advertisers, coaching centers, or data brokers.
+                    <strong>Zero Commercial Data Selling:</strong> PyqVitAp has never and will never sell, lease, or distribute institutional email addresses or user information to third-party marketing companies, advertisers, coaching centers, or data brokers.
                   </p>
                 </div>
               </div>
@@ -233,6 +237,17 @@ export default function DisclaimerPage() {
           >
             &larr; Back to Home
           </Link>
+          {authEnabled && (
+            <>
+              <span className="text-gray-400 dark:text-gray-600">&bull;</span>
+              <Link
+                href="/privacy"
+                className="font-play text-sm font-semibold text-[#562EE7] underline underline-offset-4 transition-colors hover:text-[#4531b3] dark:text-[#A47DE5] dark:hover:text-[#FFC6E8]"
+              >
+                Privacy Policy
+              </Link>
+            </>
+          )}
           <span className="text-gray-400 dark:text-gray-600">&bull;</span>
           <Link
             href="/terms"

@@ -13,10 +13,12 @@ import {
   Mail,
 } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Privacy Policy | PyqVitAp",
   description:
-    "Privacy Policy for PyqVitAp — how we protect your institutional email, uphold student privacy, and adhere to DPDP Act 2023 data minimization principles.",
+    "Privacy Policy for PyqVitAp — how we protect your institutional VIT-AP email, uphold user privacy, and adhere to DPDP Act 2023 data minimization principles.",
 };
 
 export default async function PrivacyPage() {
@@ -31,16 +33,16 @@ export default async function PrivacyPage() {
         <div className="space-y-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#562EE7]/30 bg-[#562EE7]/10 px-4 py-1.5 text-xs font-semibold text-[#562EE7] dark:border-[#A47DE5]/40 dark:bg-[#A47DE5]/10 dark:text-[#A47DE5]">
             <Lock className="h-4 w-4" />
-            <span>Student Privacy & Data Protection</span>
+            <span>VIT-AP Privacy & Data Protection</span>
           </div>
           <h1 className="font-vipnabd text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
             Privacy Policy
           </h1>
           <p className="mx-auto max-w-2xl font-play text-sm text-gray-600 dark:text-gray-400 sm:text-base">
-            PyqVitAp is built by students for students. We believe your privacy is fundamental. This policy outlines how your data is handled with strict minimization, zero commercialization, and full transparency.
+            PyqVitAp is built by students for the VIT-AP community. We believe your privacy is fundamental. This policy outlines how your institutional sign-in data and platform usage are handled with strict minimization, zero commercialization, and full transparency.
           </p>
           <div className="font-play text-xs text-gray-500 dark:text-gray-400">
-            Last Updated: November 2026 &bull; Compliant with Digital Personal Data Protection (DPDP) Act 2023 principles
+            Last Updated: December 2026 &bull; Compliant with Digital Personal Data Protection (DPDP) Act 2023 principles
           </div>
         </div>
 
@@ -58,13 +60,13 @@ export default async function PrivacyPage() {
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>
-                    At <strong>PyqVitAp</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;the platform&rdquo;), we recognize that students value their privacy and digital autonomy. Our platform operates as an open educational archive under four non-negotiable principles:
+                    At <strong>PyqVitAp</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;the platform&rdquo;), we recognize that students and faculty value their privacy and digital autonomy. Our platform operates as a restricted institutional educational archive under four non-negotiable principles:
                   </p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li><strong>Open Access & Zero Account Obligation:</strong> Browsing, previewing, searching, and downloading past question papers require no registration, sign-in, or student credential submission.</li>
-                    <li><strong>Zero Credential Harvesting:</strong> We do not collect, harvest, store, or sell student emails, passwords, or institutional accounts.</li>
-                    <li><strong>Zero Monetization:</strong> We do not sell, rent, trade, or distribute user information to advertisers, coaching companies, or data aggregators.</li>
-                    <li><strong>Full Control & Erasure:</strong> Users who subscribe voluntarily to newsletter updates can unsubscribe instantly at any time.</li>
+                    <li><strong>Verified Institutional Access Only:</strong> Browsing the catalogue, searching papers, and viewing/downloading PDFs are restricted to verified VIT-AP University email accounts (<code>@vitapstudent.ac.in</code> and <code>@vitap.ac.in</code>) via Clerk authentication.</li>
+                    <li><strong>Strict Data Minimization:</strong> We process only the minimum identity fields required to verify your VIT-AP domain eligibility and keep your session secure.</li>
+                    <li><strong>Zero Monetization:</strong> We never sell, rent, trade, or distribute user information to advertisers, coaching companies, or data aggregators.</li>
+                    <li><strong>Full Control & Erasure:</strong> You may unsubscribe from optional newsletter updates or request permanent deletion of your account and data at any time.</li>
                   </ul>
                 </div>
               </div>
@@ -82,19 +84,19 @@ export default async function PrivacyPage() {
                   2. What Data We Collect & Why
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
-                  <p>In our current Open Access operating mode, PyqVitAp processes minimal, non-invasive data:</p>
+                  <p>To protect academic resources for the VIT-AP community, PyqVitAp processes minimal data strictly for authentication, security, and platform reliability:</p>
                   <ul className="list-disc pl-5 space-y-2">
                     <li>
-                      <strong>No Mandatory Student Account Data:</strong> You do not need to sign in, create a profile, or share your university credentials to browse or download examination papers.
+                      <strong>Institutional Authentication Data (via Clerk):</strong> Your verified VIT-AP email address (<code>@vitapstudent.ac.in</code> or <code>@vitap.ac.in</code>), optional display name, email verification status, and authentication user ID — used solely to confirm university membership and protect paper endpoints.
                     </li>
                     <li>
                       <strong>Voluntary Newsletter Subscription:</strong> If you voluntarily enter your email in the footer to receive exam pack updates, your email is stored solely to dispatch revision updates. It is never sold, shared, or used for commercial marketing.
                     </li>
                     <li>
-                      <strong>Voluntary Paper Submissions:</strong> Uploaded PDF files and subject metadata submitted voluntarily to expand the student archive.
+                      <strong>Voluntary Paper Submissions & Requests:</strong> Uploaded PDF files, course metadata, slot reports, and paper requests submitted voluntarily to improve the archive.
                     </li>
                     <li>
-                      <strong>Security Rate-Limiting:</strong> Temporary IP counters to protect platform stability against automated denial-of-service floods.
+                      <strong>Security Rate-Limiting & Usage Telemetry:</strong> Temporary IP counters to defend against automated scraping/DoS floods, alongside basic page and feature analytics to improve platform performance and search accuracy.
                     </li>
                   </ul>
                 </div>
@@ -115,11 +117,11 @@ export default async function PrivacyPage() {
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>To eliminate any ambiguity, PyqVitAp has never and will never collect:</p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li><strong>No Passwords:</strong> We use passwordless email OTP verification. We do not create, see, or store passwords.</li>
+                    <li><strong>No VTOP or Portal Passwords:</strong> Authentication uses passwordless email OTP or OAuth through Clerk. PyqVitAp never sees or stores your VTOP password or university portal credentials.</li>
                     <li><strong>No Academic Records:</strong> We do not collect or have access to your CGPA, grades, course attendance, registration numbers, or exam marks.</li>
-                    <li><strong>No Portal Access:</strong> We have zero connection to, or access into, your private VTOP student portal or university account.</li>
+                    <li><strong>No Portal Access:</strong> We have zero connection to, or access into, your private VTOP portal or university administration systems.</li>
                     <li><strong>No Sensitive Personal Data:</strong> We do not collect phone numbers, government IDs, physical addresses, financial details, or payment card information.</li>
-                    <li><strong>No Google Account Access:</strong> If you sign in via Google OAuth, we only receive your email address and verification status; we do not have access to your Google Drive, Gmail, or files.</li>
+                    <li><strong>No Google Account Access:</strong> If you sign in via Google OAuth, Clerk receives only your email address, basic profile name, and verification status; we never have access to your Google Drive, Gmail, or personal files.</li>
                   </ul>
                 </div>
               </div>
@@ -138,7 +140,7 @@ export default async function PrivacyPage() {
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>
-                    <strong>We do not sell student data.</strong> PyqVitAp has never and will never sell, lease, trade, share, or license student email addresses or user data to third-party commercial entities, coaching centers, recruiters, or advertisement networks under any circumstance.
+                    <strong>We do not sell user data.</strong> PyqVitAp has never and will never sell, lease, trade, share, or license institutional email addresses or user data to third-party commercial entities, coaching centers, recruiters, or advertisement networks under any circumstance.
                   </p>
                   <p>
                     <strong>No Spam Policy:</strong> We do not send unsolicited marketing emails, advertisements, or third-party promotional material. Optional exam updates are only sent to users who explicitly subscribed via the footer, with one-click unsubscription in every message.
@@ -160,14 +162,20 @@ export default async function PrivacyPage() {
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>
-                    To ensure industry-leading security without maintaining complex in-house servers, we rely on established, certified infrastructure providers:
+                    To ensure industry-leading security without maintaining complex in-house authentication servers, we rely on established infrastructure providers:
                   </p>
                   <ul className="list-disc pl-5 space-y-2">
                     <li>
-                      <strong>Cloudflare (Cloudflare, Inc.):</strong> Provides global CDN delivery, DNS routing, DDoS protection, edge SSL/TLS encryption, and automated bot mitigation to protect platform stability.
+                      <strong>Clerk (Clerk, Inc.):</strong> Manages secure institutional authentication (<code>@vitapstudent.ac.in</code> and <code>@vitap.ac.in</code> verification), passwordless OTP/OAuth flows, and signed session tokens.
                     </li>
                     <li>
-                      <strong>Cloudflare R2 & MongoDB:</strong> Used solely to host and index publicly shared past paper PDFs and metadata (course code, exam term).
+                      <strong>Microsoft Azure &amp; Cloudflare:</strong> Application hosting runs on Microsoft Azure infrastructure behind Cloudflare&apos;s global DNS, DDoS protection, and Full (Strict) TLS encryption.
+                    </li>
+                    <li>
+                      <strong>Cloudflare R2, MongoDB Atlas &amp; Upstash Redis:</strong> Store archived question paper PDFs/thumbnails (served strictly via authenticated media endpoints), course metadata, and temporary security rate-limit counters.
+                    </li>
+                    <li>
+                      <strong>PostHog &amp; Google Analytics:</strong> Provide anonymized usage and page-load analytics to measure reliability and improve search experience; never used for third-party advertising.
                     </li>
                   </ul>
                 </div>
@@ -187,15 +195,15 @@ export default async function PrivacyPage() {
                 </h2>
                 <div className="space-y-2 font-play text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                   <p>
-                    PyqVitAp uses only <strong>strictly necessary</strong> cookies and local browser storage essential for functionality:
+                    PyqVitAp uses cookies and browser storage solely for authentication, preferences, and basic platform analytics:
                   </p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li><strong>Session Cookies:</strong> Strictly necessary cookies to maintain browser connection state.</li>
-                    <li><strong>Theme Preference:</strong> Stored locally in your browser (<code>theme: light / dark</code>) to remember your display choice.</li>
-                    <li><strong>Pinned Subjects:</strong> Stored locally in your browser storage for your personal convenience so you can quickly jump to frequently accessed course codes.</li>
+                    <li><strong>Authentication &amp; Session Cookies (Clerk):</strong> Strictly necessary signed cookies (such as <code>__session</code> and <code>__client_uat</code>) to keep your verified VIT-AP session active across routes and API calls.</li>
+                    <li><strong>Analytics Identifiers (PostHog &amp; Google Analytics):</strong> First-party cookies/storage used strictly to measure page performance, feature adoption, and search reliability.</li>
+                    <li><strong>Theme &amp; Pinned Preferences:</strong> Stored locally in your browser (<code>theme</code> and pinned subjects) for personal convenience.</li>
                   </ul>
                   <p>
-                    We do <strong>not</strong> employ cross-site tracking cookies, advertising tracking pixels (such as Meta Pixel or Google Ads tracking), or third-party behavioral fingerprinting.
+                    We do <strong>not</strong> sell personal data or run third-party advertising networks (such as Meta Pixel or Google Ads remarketing).
                   </p>
                 </div>
               </div>
