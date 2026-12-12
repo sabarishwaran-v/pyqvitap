@@ -5,7 +5,7 @@ import { MAINTENANCE_MODE } from "@/config/maintenance";
 
 export default function RunningAnnouncement() {
   const announcementText =
-    "Current semester courses across all branches are live (5,070 papers / 264 courses). Remaining 6,000+ papers for subsequent semesters will be added in the coming weeks.";
+    "Current semester courses across all branches are live (5,516 papers / 278 courses). Remaining 6,000+ papers for subsequent semesters will be added in the coming weeks.";
   // 3 repetitions per track ensure full coverage on ultra-wide / 4K displays
   const announcementItems = [announcementText, announcementText, announcementText];
 
