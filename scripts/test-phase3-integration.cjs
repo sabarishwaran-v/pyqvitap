@@ -213,35 +213,13 @@ async function run() {
   // --- PART 3: Mixed Storage ZIP Bulk Download Test ---
   console.log("\n--- 3. Testing Mixed Storage ZIP Bulk Download Simulation ---");
 
-  // Compile watermark utility
-  const wmTs = fs.readFileSync("src/lib/utils/pdfWatermark.ts", "utf8");
-  const wmJs = ts.transpileModule(wmTs, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
-  }).outputText;
-  const tmpWm = path.resolve(__dirname, ".tmp-wm.cjs");
-  fs.writeFileSync(tmpWm, wmJs);
-  const { applyWatermarkAndDisclaimer } = require(tmpWm);
-
-  // Apply watermark to R2 PDF
-  const watermarkedR2Bytes = await applyWatermarkAndDisclaimer(
-    r2PdfBuf,
-    "R2-Migrated-Paper.pdf",
-    "/api/media/" + r2PdfKey.join("/")
-  );
-  assert(Buffer.from(watermarkedR2Bytes).slice(0, 5).toString("utf8").startsWith("%PDF"), "R2 watermarked PDF has valid %PDF header");
-
-  // Apply watermark to Cloudinary fallback PDF
-  const watermarkedCldBytes = await applyWatermarkAndDisclaimer(
-    cldPdfBuf,
-    "Cloudinary-Fallback-Paper.pdf",
-    "/api/media/" + unmigratedPdfKey
-  );
-  assert(Buffer.from(watermarkedCldBytes).slice(0, 5).toString("utf8").startsWith("%PDF"), "Cloudinary watermarked PDF has valid %PDF header");
+  assert(Buffer.from(r2PdfBuf).slice(0, 5).toString("utf8").startsWith("%PDF"), "R2 PDF has valid %PDF header");
+  assert(Buffer.from(cldPdfBuf).slice(0, 5).toString("utf8").startsWith("%PDF"), "Cloudinary fallback PDF has valid %PDF header");
 
   // Bundle into a single ZIP archive
   const zip = new JSZip();
-  zip.file("CHY4307-CAT1-2025-26.pdf", watermarkedR2Bytes);
-  zip.file("CHY1001-FAT-2021-22.pdf", watermarkedCldBytes);
+  zip.file("CHY4307-CAT1-2025-26.pdf", r2PdfBuf);
+  zip.file("CHY1001-FAT-2021-22.pdf", cldPdfBuf);
 
   const zipBuffer = await zip.generateAsync({ type: "nodebuffer" });
   assert(zipBuffer.length > 50000, `Generated valid ZIP containing mixed storage papers (${zipBuffer.length} bytes)`);
@@ -258,7 +236,6 @@ async function run() {
   assert(unzippedCld.slice(0, 5).toString("utf8").startsWith("%PDF"), "Extracted Cloudinary PDF in ZIP is valid %PDF");
 
   fs.unlinkSync(tmpRoute);
-  fs.unlinkSync(tmpWm);
 
   // --- PART 4: Verification of Bucket Safety & Count ---
   console.log("\n--- 4. Checking R2 Object Count Baseline Post-Test ---");

@@ -645,17 +645,17 @@
         const dlStart = performance.now();
         const bufferToUse =
           preloadedBuffer ?? pdfBufferRef.current ?? undefined;
-        let watermarkSuccess = true;
+        let downloadSuccess = true;
         try {
           await downloadFile(url, `${name}.pdf`, bufferToUse);
         } catch {
-          watermarkSuccess = false;
+          downloadSuccess = false;
         }
 
         trackEvent("pdf_downloaded", {
           paper_id: paperCtx?.paperId,
           paper_name: name,
-          watermark_success: watermarkSuccess,
+          download_success: downloadSuccess,
           duration_ms: Math.round(performance.now() - dlStart),
         });
       },
