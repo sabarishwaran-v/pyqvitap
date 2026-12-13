@@ -2,7 +2,7 @@ import { cache } from "react";
 import { fetchPaperID } from "@/app/actions/get-papers-by-id";
 import RelatedPapers from "@/components/RelatedPaper";
 import { type PaperResponse } from "@/interface";
-import { extractBracketContent, formatSlotDisplay } from "@/lib/utils/string";
+import { courseCodeOrName, formatSlotDisplay } from "@/lib/utils/string";
 import { type Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PaperProvider } from "@/context/PaperContext";
@@ -196,7 +196,7 @@ const PaperPage = async ({ params }: { params: { id: string } }) => {
         >
           <PdfViewerClientWrapper
             url={pdfUrl}
-            name={`${extractBracketContent(paper.subject)}-${paper.exam}-${paper.slot}-${paper.year}`}
+            name={`${courseCodeOrName(paper.subject)}-${paper.exam}-${paper.slot}-${paper.year}`}
           />
         </PaperProvider>
       </div>

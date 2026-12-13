@@ -3,7 +3,7 @@
 import React from "react";
 import { type IPaper } from "@/interface";
 import Image from "next/image";
-import { X, Eye, Download, Check, FileText } from "lucide-react";
+import { X, Eye, Download, Check, FileText, Loader2 } from "lucide-react";
 import {
   extractBracketContent,
   extractWithoutBracketContent,
@@ -33,6 +33,8 @@ const Card = ({ paper, onSelect, isSelected, isShow=true }: CardProps) => {
   const [previewOpen, setPreviewOpen] = React.useState(false);
   const [imgError, setImgError] = React.useState(false);
   const [retryCount, setRetryCount] = React.useState(0);
+  const [isDownloading, setIsDownloading] = React.useState(false);
+  const downloadInProgressRef = React.useRef(false);
 
   const handleImageError = React.useCallback(() => {
     if (retryCount < 1) {
@@ -87,8 +89,16 @@ const Card = ({ paper, onSelect, isSelected, isShow=true }: CardProps) => {
   }, [previewOpen, paper._id, paper.subject, paper.exam, paper.slot, paper.year]);
 
   const handleDownload = async (paper: IPaper) => {
-    incrementPaperEngagementCount();
-    await downloadFile(getSecureUrl(paper.file_url), generateFileName(paper));
+    if (downloadInProgressRef.current) return;
+    downloadInProgressRef.current = true;
+    setIsDownloading(true);
+    try {
+      incrementPaperEngagementCount();
+      await downloadFile(getSecureUrl(paper.file_url), generateFileName(paper));
+    } finally {
+      downloadInProgressRef.current = false;
+      setIsDownloading(false);
+    }
   };
 
   const handleCheckboxChange = () => {
@@ -131,7 +141,7 @@ const Card = ({ paper, onSelect, isSelected, isShow=true }: CardProps) => {
             >
               <FileText className="h-12 w-12 stroke-[1.5] opacity-80" />
               <span className="mt-2 font-play text-sm font-semibold tracking-wide">
-                {extractBracketContent(paper.subject) || "PYQ PREVIEW"}
+                {extractBracketContent(paper.subject) ?? "PYQ PREVIEW"}
               </span>
               <span className="mt-0.5 text-xs opacity-75">
                 {paper.exam} {paper.year}
@@ -182,14 +192,23 @@ const Card = ({ paper, onSelect, isSelected, isShow=true }: CardProps) => {
               }}
             />
 
-          <Download
-            size={20}
+          <button
+            type="button"
+            disabled={isDownloading}
             onClick={(e) => {
               e.stopPropagation();
               void handleDownload(paper);
             }}
-            className="cursor-pointer"
-          />
+            aria-label={isDownloading ? "Downloading paper" : "Download paper"}
+            title={isDownloading ? "Downloading..." : "Download paper"}
+            className="cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isDownloading ? (
+              <Loader2 size={20} className="animate-spin" />
+            ) : (
+              <Download size={20} />
+            )}
+          </button>
         </div>
          
         <div className="flex items-center justify-between gap-2 px-4 pb-4 font-play">

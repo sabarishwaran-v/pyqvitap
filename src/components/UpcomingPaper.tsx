@@ -7,7 +7,7 @@ import {
 import { useRouter } from "next/navigation";
 import { Pin } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { type StoredSubjects } from "@/interface";
+import { readPinnedSubjects } from "@/lib/utils/pinned-subjects";
 import { useCourses } from "@/context/courseContext";
 import { Capsule } from "@/components/ui/capsule";
 
@@ -27,9 +27,7 @@ export default function PaperCard({ subject, slots }: PaperCardProps) {
     const current = !pinned;
     setPinned(current);
 
-    const saved = JSON.parse(
-      localStorage.getItem("userSubjects") ?? "[]",
-    ) as string[];
+    const saved = readPinnedSubjects();
     const updated = current
       ? [...new Set([...saved, subject])]
       : saved.filter((s) => s !== subject);
@@ -40,9 +38,7 @@ export default function PaperCard({ subject, slots }: PaperCardProps) {
   };
 
   useEffect(() => {
-    const currentPinnedSubjects = JSON.parse(
-      localStorage.getItem("userSubjects") ?? "[]",
-    ) as StoredSubjects;
+    const currentPinnedSubjects = readPinnedSubjects();
 
     setPinned(
       Array.isArray(currentPinnedSubjects) &&

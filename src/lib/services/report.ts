@@ -52,7 +52,10 @@ export async function reportTag(paperId: string, body: ReportTagBody) {
   }
 
   return await withDatabase(async () => {
-    const count = await TagReport.countDocuments({ paperId });
+    const count = await TagReport.countDocuments({
+      paperId,
+      resolved: { $ne: true },
+    });
 
     if (count >= MAX_REPORTS_PER_PAPER) {
       throw new CustomError("Received many reports; we are currently working on it.", 429);
