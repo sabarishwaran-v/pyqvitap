@@ -9,7 +9,7 @@
   import { RenderLayer, RenderPluginPackage }              from '@embedpdf/plugin-render/react';
   import { ExportPluginPackage, useExport }                from '@embedpdf/plugin-export/react';
 
-  import { Download, ZoomIn, ZoomOut, Maximize2, Minimize2, BookOpenText, X } from "lucide-react";
+  import { Download, Loader2, ZoomIn, ZoomOut, Maximize2, Minimize2, BookOpenText, X } from "lucide-react";
   import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
   import { downloadFile } from "../lib/utils/download";
   import { Button } from "./ui/button";
@@ -24,6 +24,7 @@
     toggleFullscreen: () => void;
     isFullscreen: boolean;
     onDownload: (preloadedBuffer?: ArrayBuffer) => Promise<void>;
+    isDownloading: boolean;
     forceMobile?: boolean;
     isMobile: boolean;
     isSmall: boolean;
@@ -67,7 +68,7 @@
   }
 
   const Controls = memo(function Controls({documentId, toggleFullscreen, isFullscreen, onDownload,
-    forceMobile, isMobile, isSmall, viewerRef, isReadingMode, toggleReadingMode,
+    isDownloading, forceMobile, isMobile, isSmall, viewerRef, isReadingMode, toggleReadingMode,
     showReadingCoachmark, dismissReadingCoachmark}: ControlProps) {
 
     const { provides: zoomProv, state: zoomState } = useZoom(documentId);
@@ -120,6 +121,7 @@
     );
 
     const handleDownloadClick = useCallback(async () => {
+      if (isDownloading) return;
       let preloadedBuffer: ArrayBuffer | undefined;
       if (exportProv) {
         try {
@@ -133,7 +135,7 @@
         }
       }
       await onDownload(preloadedBuffer);
-    }, [exportProv, onDownload]);
+    }, [exportProv, isDownloading, onDownload]);
 
     if (!zoomProv || !scrollProv) return null;
 
@@ -231,10 +233,12 @@
 
         <Button
           onClick={handleDownloadClick}
-          className="h-10 w-10 rounded p-0 text-white bg-[#6536c1] transition hover:bg-[#7d4fc7]"
-          title="Download PDF"
+          disabled={isDownloading}
+          aria-busy={isDownloading}
+          className="h-10 w-10 rounded p-0 text-white bg-[#6536c1] transition hover:bg-[#7d4fc7] disabled:opacity-60 disabled:cursor-not-allowed"
+          title={isDownloading ? "Downloading PDF..." : "Download PDF"}
         >
-          <Download size={24} />
+          {isDownloading ? <Loader2 size={24} className="animate-spin" /> : <Download size={24} />}
         </Button>
 
         <ShareButton isFullscreen={isFullscreen} viewerRef={viewerRef} />
@@ -368,11 +372,17 @@
 
           <Button
             onClick={handleDownloadClick}
-            className="h-8 w-8 sm:h-9 sm:w-9 rounded p-0 text-white bg-[#6536c1] transition hover:bg-[#7d4fc7]"
-            title="Download PDF"
-            aria-label="Download PDF"
+            disabled={isDownloading}
+            aria-busy={isDownloading}
+            className="h-8 w-8 sm:h-9 sm:w-9 rounded p-0 text-white bg-[#6536c1] transition hover:bg-[#7d4fc7] disabled:opacity-60 disabled:cursor-not-allowed"
+            title={isDownloading ? "Downloading PDF..." : "Download PDF"}
+            aria-label={isDownloading ? "Downloading PDF" : "Download PDF"}
           >
-            <Download className="h-4 w-4 sm:h-5 sm:w-5" />
+            {isDownloading ? (
+              <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
+            ) : (
+              <Download className="h-4 w-4 sm:h-5 sm:w-5" />
+            )}
           </Button>
 
           <ShareButton
@@ -576,8 +586,10 @@
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isReadingMode, setIsReadingMode] = useState(false);
     const [showReadingCoachmark, setShowReadingCoachmark] = useState(false);
+    const [isDownloading, setIsDownloading] = useState(false);
     const viewerRef = useRef<HTMLDivElement>(null);
     const pdfBufferRef = useRef<ArrayBuffer | null>(null);
+    const downloadInProgressRef = useRef(false);
     const effectiveBackgroundColor =
       backgroundColor ?? (resolvedTheme === "light" ? "#F3F5FF" : "#070114");
     const loaderTextColor =
@@ -632,32 +644,40 @@
 
     const handleDownload = useCallback(
       async (preloadedBuffer?: ArrayBuffer) => {
-        if (preloadedBuffer && preloadedBuffer.byteLength > 0) {
-          pdfBufferRef.current = preloadedBuffer;
-        }
-        // PRESERVE GTM dataLayer EVENT EXACTLY:
-        window.dataLayer?.push({
-          event: "pdf_download_start",
-          paper_title: name,
-          paper_url: url,
-        });
-
-        const dlStart = performance.now();
-        const bufferToUse =
-          preloadedBuffer ?? pdfBufferRef.current ?? undefined;
-        let downloadSuccess = true;
+        if (downloadInProgressRef.current) return;
+        downloadInProgressRef.current = true;
+        setIsDownloading(true);
         try {
-          await downloadFile(url, `${name}.pdf`, bufferToUse);
-        } catch {
-          downloadSuccess = false;
-        }
+          if (preloadedBuffer && preloadedBuffer.byteLength > 0) {
+            pdfBufferRef.current = preloadedBuffer;
+          }
+          // PRESERVE GTM dataLayer EVENT EXACTLY:
+          window.dataLayer?.push({
+            event: "pdf_download_start",
+            paper_title: name,
+            paper_url: url,
+          });
 
-        trackEvent("pdf_downloaded", {
-          paper_id: paperCtx?.paperId,
-          paper_name: name,
-          download_success: downloadSuccess,
-          duration_ms: Math.round(performance.now() - dlStart),
-        });
+          const dlStart = performance.now();
+          const bufferToUse =
+            preloadedBuffer ?? pdfBufferRef.current ?? undefined;
+          let downloadSuccess = true;
+          try {
+            await downloadFile(url, `${name}.pdf`, bufferToUse);
+          } catch {
+            downloadSuccess = false;
+          }
+
+          trackEvent("pdf_downloaded", {
+            paper_id: paperCtx?.paperId,
+            paper_name: name,
+            download_success: downloadSuccess,
+            duration_ms: Math.round(performance.now() - dlStart),
+          });
+        } finally {
+          downloadInProgressRef.current = false;
+          setIsDownloading(false);
+        }
       },
       [url, name, paperCtx?.paperId],
     );
@@ -859,6 +879,7 @@
                   toggleFullscreen={toggleFullscreen}
                   isFullscreen={isFullscreen}
                   onDownload={handleDownload}
+                  isDownloading={isDownloading}
                   forceMobile={true}
                   isMobile={isMobile}
                   isSmall={isSmall}
@@ -949,6 +970,7 @@
                     toggleFullscreen={toggleFullscreen}
                     isFullscreen={isFullscreen}
                     onDownload={handleDownload}
+                    isDownloading={isDownloading}
                     forceMobile={false}
                     isMobile={isMobile}
                     isSmall={isSmall}

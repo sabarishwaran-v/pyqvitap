@@ -230,7 +230,7 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({
                     }
                   }
 
-                  if (!response || !response.ok) {
+                  if (!response?.ok) {
                     throw new Error(`HTTP ${response?.status ?? "FAILED"}`);
                   }
 
@@ -344,17 +344,7 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({
         });
       }
     },
-    [
-      router,
-      subject,
-      setSelectedExams,
-      setSelectedSlots,
-      setSelectedYears,
-      setSelectedCampuses,
-      setSelectedSemesters,
-      setSelectedAnswerKeyIncluded,
-      setCurrentPage,
-    ],
+    [router, subject, filteredPapers.length],
   );
 
   const paginatedPapers = useMemo(

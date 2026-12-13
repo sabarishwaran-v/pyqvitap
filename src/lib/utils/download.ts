@@ -1,5 +1,5 @@
 import { type IPaper } from "../../interface";
-import { extractBracketContent } from "./string";
+import { courseCodeOrName } from "./string";
 import axios from "axios";
 import { getMediaGatewayUrl } from "./media";
 import { trackError } from "../telemetry";
@@ -12,7 +12,7 @@ export const getSecureUrl = (url: string): string =>
 
 export const generateFileName = (paper: IPaper): string => {
   const extension = paper.file_url.split(".").pop();
-  const subjectCode = extractBracketContent(paper.subject);
+  const subjectCode = courseCodeOrName(paper.subject);
   const slot = paper.slot?.trim();
   const parts = [subjectCode, paper.exam, slot, paper.year].filter(Boolean);
   return `${parts.join("-")}.${extension}`;
