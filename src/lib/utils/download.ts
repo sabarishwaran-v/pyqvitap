@@ -1,7 +1,6 @@
 import { type IPaper } from "../../interface";
 import { extractBracketContent } from "./string";
 import axios from "axios";
-import { applyWatermarkAndDisclaimer } from "./pdfWatermark";
 import { getMediaGatewayUrl } from "./media";
 import { trackError } from "../telemetry";
 import { incrementPaperEngagementCount, requestDownloadWithFeedback } from "../feedback";
@@ -26,32 +25,13 @@ const executeDownloadFile = async (
 ): Promise<void> => {
   try {
     incrementPaperEngagementCount();
-    let buffer: ArrayBuffer;
     let blob: Blob;
 
     if (preloadedBuffer && preloadedBuffer.byteLength > 0) {
-      buffer = preloadedBuffer;
-      blob = new Blob([buffer], { type: "application/pdf" });
+      blob = new Blob([preloadedBuffer], { type: "application/pdf" });
     } else {
       const response = await axios.get<Blob>(url, { responseType: "blob" });
       blob = response.data;
-      buffer = await response.data.arrayBuffer();
-    }
-
-    try {
-      const transformedBytes = await applyWatermarkAndDisclaimer(
-        buffer,
-        filename,
-        url,
-      );
-      blob = new Blob([transformedBytes as BlobPart], {
-        type: "application/pdf",
-      });
-    } catch (watermarkErr) {
-      console.error(
-        "Failed to apply watermark, falling back to original:",
-        watermarkErr,
-      );
     }
 
     const link = document.createElement("a");
@@ -80,7 +60,7 @@ export const downloadFile = async (
         await executeDownloadFile(url, filename, preloadedBuffer);
         resolve();
       } catch (error) {
-        reject(error);
+        reject(error instanceof Error ? error : new Error("Download failed"));
       }
     });
   });

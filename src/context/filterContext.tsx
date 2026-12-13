@@ -17,7 +17,6 @@ import { type IPaper, type Filters } from "@/interface";
 import JSZip from "jszip";
 import { toast } from "react-hot-toast";
 import { getSecureUrl, generateFileName } from "@/lib/utils/download";
-import { applyWatermarkAndDisclaimer } from "@/lib/utils/pdfWatermark";
 import { trackEvent } from "@/lib/telemetry";
 import { incrementPaperEngagementCount, requestDownloadWithFeedback } from "@/lib/feedback";
 
@@ -236,26 +235,7 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({
                   }
 
                   const blob = await response.blob();
-                  let finalBlob: Blob = blob;
-
-                  try {
-                    const buffer = await blob.arrayBuffer();
-                    const transformedBytes = await applyWatermarkAndDisclaimer(
-                      buffer,
-                      filename,
-                      paper.file_url,
-                    );
-                    finalBlob = new Blob([transformedBytes as BlobPart], {
-                      type: "application/pdf",
-                    });
-                  } catch (wmErr) {
-                    console.error(
-                      `Failed to watermark paper ${filename}:`,
-                      wmErr,
-                    );
-                  }
-
-                  zip.file(filename, finalBlob);
+                  zip.file(filename, blob);
                 } catch (err) {
                   failedCount += 1;
                   console.error(`Failed to fetch ${paper.file_url}`, err);
