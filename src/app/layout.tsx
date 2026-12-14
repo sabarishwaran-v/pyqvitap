@@ -167,14 +167,14 @@ export default async function RootLayout({
           </>
         )}
         <Script
-           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-J5CD036GJP"
-        ></Script>
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-RN0TRKSE74"
+        />
         <Script id="google-analytics">
           {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-J5CD036GJP');`}
+            gtag('config', 'G-RN0TRKSE74');`}
         </Script>
         {MAINTENANCE_MODE && (
           <>
